@@ -1,0 +1,853 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EduPe Studio · Gestión docente</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#202c29;--muted:#74817b;--line:#e5e9e2;--green:#174e3e;--mint:#d7eddf;--lime:#d9ef82;--orange:#f5a86d;--red:#bb564e;--shadow:0 16px 50px rgba(32,44,41,.07)}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{display:grid;grid-template-columns:254px minmax(0,1fr);min-height:100vh}.sidebar{background:#143f33;color:#e9f3ec;padding:29px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:12px;align-items:center;padding:0 12px}.brandmark{background:var(--lime);color:#173f32;font-weight:900;border-radius:13px;padding:12px;font-size:19px;letter-spacing:-1px}.brand strong{font-family:Manrope;font-size:23px;letter-spacing:-1px}.brand small{display:block;color:#a9c5b6;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}.navgroup{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#85a89a;padding:12px 14px 4px}.navbtn{width:100%;display:flex;align-items:center;gap:12px;background:transparent;color:#c5d9cd;border:0;border-radius:12px;padding:11px 13px;text-align:left;font-size:13px;font-weight:600}.navbtn:hover{background:#225646}.navbtn.active{background:#d8eead;color:#173f32}.navbtn .symbol{width:20px;text-align:center;font-size:17px}.sidefoot{margin-top:auto;background:#225343;border-radius:15px;padding:15px;font-size:12px}.sidefoot p{color:#bbd5c6;line-height:1.5}.sidefoot strong{color:#dff2ad}.main{min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;padding:25px 38px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.66);gap:15px}.topbar small{color:var(--muted);font-size:12px}.topbar .actions{display:flex;align-items:center;gap:12px}.avatar{background:var(--mint);color:var(--green);width:37px;height:37px;border-radius:50%;display:grid;place-items:center;font-weight:800}.rolepicker{background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:12px;max-width:195px}.content{max-width:1450px;margin:auto;padding:36px 38px 70px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#678779;font-weight:800}.hero{background:#174e3e;border-radius:25px;padding:36px 38px;color:white;position:relative;overflow:hidden;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero:after{content:'';position:absolute;width:300px;height:300px;border:65px solid #ffffff10;border-radius:50%;right:-50px;top:-110px}.hero h1{font-family:Manrope;font-size:34px;line-height:1.15;margin:10px 0;letter-spacing:-1.5px;max-width:640px}.hero p{color:#c6ddce;max-width:560px;font-size:14px;line-height:1.65}.hero .heroicon{font-size:100px;opacity:.8;z-index:1}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 18px}.heading h2{font-family:Manrope;margin:0;font-size:23px;letter-spacing:-.8px}.heading p{color:var(--muted);font-size:13px;margin:7px 0 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.stat .num{font-family:Manrope;font-weight:800;font-size:32px;letter-spacing:-1.5px;margin:15px 0 4px}.stat .label{font-size:12px;color:var(--muted)}.stat .bubble{display:inline-flex;background:#e7f3e8;border-radius:10px;padding:9px;font-size:17px}.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card h3{font-family:Manrope;font-size:16px;margin:0 0 8px}.sub{font-size:12px;color:var(--muted)}.btn{border:0;background:var(--green);color:white;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:800;display:inline-flex;gap:8px;align-items:center;justify-content:center}.btn:hover{filter:brightness(1.12)}.btn.alt{background:#e9f0e9;color:var(--green)}.btn.warn{background:#fbe9dc;color:#96502c}.btn.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.btn.small{padding:7px 10px;font-size:11px}.field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#516159}.field input,.field select,.field textarea,.search{background:#fff;border:1px solid #dce3dc;border-radius:10px;padding:11px 12px;outline:none;width:100%;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#54957a;box-shadow:0 0 0 3px #d9eee0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.span2{grid-column:span 2}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:17px}.toolbar .search{max-width:300px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#7b8981;background:#f7f9f5;padding:14px 12px}td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border:0}.pill{display:inline-block;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;background:#e5eee8;color:#346d53}.pill.orange{background:#fff0df;color:#a3632e}.pill.red{background:#fbe5e3;color:#aa4c46}.pill.gray{background:#edf0ef;color:#60716b}.course{display:flex;flex-direction:column;gap:12px}.course .banner{height:85px;border-radius:12px;background:linear-gradient(130deg,#d5efcc,#e9f4e2);display:flex;align-items:center;justify-content:space-between;padding:15px;color:#1c5943;font-size:38px}.course:nth-child(2n) .banner{background:linear-gradient(130deg,#fae4c9,#f4efdc)}.course:nth-child(3n) .banner{background:linear-gradient(130deg,#e0d9f4,#e8f0ed)}.course h3{min-height:44px;margin:0}.course .meta{font-size:11px;color:#66776c;line-height:1.7}.progress{background:#e8eee8;border-radius:20px;height:8px;overflow:hidden}.progress span{display:block;background:#76ad77;height:100%;border-radius:20px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.empty{text-align:center;padding:45px 20px;color:#75857a}.empty b{display:block;color:#345548;margin:10px}.mini-bars{display:flex;align-items:end;gap:14px;height:175px;padding:15px 10px 0;border-bottom:1px solid var(--line)}.mini-bars>div{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:end;height:100%;gap:6px}.mini-bars i{display:block;width:100%;max-width:42px;background:#91bba0;border-radius:7px 7px 0 0}.mini-bars small{font-size:10px;color:var(--muted)}.modalback{position:fixed;inset:0;background:#102a20a8;z-index:60;display:grid;place-items:center;padding:20px}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:white;border-radius:20px;padding:25px;box-shadow:0 30px 80px #0003}.modal h2{font-family:Manrope;margin:0 0 8px}.modal .formgrid{margin:20px 0}.toast{position:fixed;bottom:25px;right:25px;background:#163f33;color:white;padding:14px 20px;border-radius:12px;z-index:30;box-shadow:var(--shadow);font-size:13px}.login{position:fixed;inset:0;background:#143f33;z-index:40;display:grid;place-items:center;padding:20px}.loginbox{background:#f9faf5;border-radius:25px;padding:35px;width:min(460px,100%);box-shadow:0 20px 80px #0002}.loginbox h1{font-family:Manrope;font-size:34px;margin:12px 0 4px}.loginbox p{color:var(--muted);font-size:13px;line-height:1.6}.loginbox .field{margin:15px 0}.loginbox .btn{width:100%;padding:14px}.notice{background:#f1f4ea;border:1px solid #dce8d6;padding:13px 16px;border-radius:12px;font-size:12px;line-height:1.6;color:#526b59}.hidden{display:none!important}.cert{border:8px double #c6b78b;padding:30px;text-align:center;background:#fffefa}.cert h2{font-family:Georgia;font-size:31px;color:#20513e}.cert .name{font-family:Georgia;font-size:27px;margin:20px}.quick{display:flex;flex-wrap:wrap;gap:10px}.kpi{display:flex;align-items:center;gap:10px}.kpi strong{font-size:21px}.footer{font-size:11px;color:#93a097;margin-top:30px}.mobilebar{display:none}@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.content{padding:25px}}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.mobilebar{display:flex;overflow-x:auto;gap:6px;padding:9px 12px;background:#143f33;position:sticky;top:0;z-index:5}.mobilebar button{white-space:nowrap;background:#235443;border:0;border-radius:9px;padding:10px;color:white;font-size:11px}.mobilebar button.active{background:var(--lime);color:#153e30}.topbar{padding:16px}.content{padding:16px}.hero{padding:25px}.hero h1{font-size:25px}.heroicon{display:none}.three,.grid,.formgrid{grid-template-columns:1fr}.span2{grid-column:auto}.heading{align-items:start}.rolepicker{max-width:150px}.card{padding:16px}}
+.loginbox .card{margin:14px 0}.loginbox form .field{margin:12px 0}.loginbox textarea{resize:vertical}
+</style><style>
+:root{--bg:#f7f4ed;--green:#123b36;--lime:#c6ed83;--line:#e6e4db;--shadow:0 18px 44px rgba(17,50,44,.06)}body{background:var(--bg)}.sidebar{background:#122f2b}.navbtn.active{background:#c6ed83}.hero{background:linear-gradient(125deg,#143f37,#205a4e)}.stagehero{background:#e8ede1;border:1px solid #dbe5d3;border-radius:23px;padding:25px;display:flex;gap:20px;align-items:center;margin-bottom:16px}.stagehero h1{font-family:Manrope;font-size:28px;letter-spacing:-1px;margin:6px 0}.stagehero p{font-size:14px;color:#53685e;margin:0;line-height:1.6}.stageindex{width:65px;height:65px;flex:none;border-radius:18px;background:#174e3e;color:#d6f5a0;font-size:32px;font-weight:800;display:grid;place-items:center}.stageaction{display:flex;justify-content:flex-end;margin-bottom:15px}.insight{padding:16px 19px;background:#fff9e8;border:1px solid #f0e7c8;border-radius:14px;margin:12px 0 20px;color:#645735;font-size:13px;line-height:1.65}.three,.two{align-items:stretch}.three .card,.two .card{min-width:0}.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.sessioncard{display:flex;align-items:center;gap:18px}.datechip{background:#e3f0dc;border-radius:13px;min-width:76px;padding:12px;text-align:center;color:#194b3b}.datechip b{display:block;font-size:29px}.datechip span{font-size:11px}.journeygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.journeyitem{border:1px solid #e0e6da;background:white;border-radius:16px;padding:18px;text-align:left;display:flex;align-items:center;gap:14px;color:#1b3930;transition:border-color .15s,background .15s}.journeyitem:hover{border-color:#91b99a;transform:translateY(-2px);box-shadow:var(--shadow)}.journeynum{width:38px;height:38px;flex:none;background:#d6eeb4;border-radius:12px;display:grid;place-items:center;font-weight:900}.journeyitem b{display:block;font-size:13px}.journeyitem small{display:block;color:#7a8a81;margin-top:5px;font-size:11px}.journeyitem .go{margin-left:auto;color:#457c61;font-size:20px}.welcome{background:linear-gradient(110deg,#e7f3d6,#f6f0d9);padding:28px 32px;border-radius:22px;margin-bottom:24px;border:1px solid #d9e8c7}.welcome h2{font:800 25px Manrope;margin:7px 0}.welcome p{font-size:14px;color:#56685c;max-width:680px;line-height:1.6}.welcomekicker{font-size:11px;letter-spacing:1.7px;font-weight:800;color:#38694c}.miniroute{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.miniroute button{background:white;border:1px solid #e3e7dd;border-radius:14px;padding:14px 8px;color:#1e4036;display:flex;align-items:center;gap:9px;text-align:left;font-size:11px;font-weight:700}.miniroute b{background:#d9eeb9;padding:8px 11px;border-radius:9px}.loginpromise{background:#edf5e8;padding:17px;border-radius:14px;margin:12px 0 15px;font-size:13px;color:#456c57}.loginpromise strong{display:block;font-size:17px;color:#173e32;margin-top:5px}.loginfeatures{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 18px}.loginfeatures span{font-size:11px;background:#f3f5ee;border-radius:20px;padding:7px 9px}.xform{display:grid;gap:12px}.xform .field{display:grid;gap:6px}.xform input,.xform select{width:100%;padding:11px;border:1px solid #dde4dc;border-radius:9px}@media(max-width:900px){.journeygrid{grid-template-columns:1fr}.miniroute{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.stagehero{align-items:flex-start}.stageindex{width:45px;height:45px;font-size:22px}.stagehero h1{font-size:21px}.welcome{padding:20px}.welcome h2{font-size:20px}.miniroute{grid-template-columns:1fr}}
+</style>
+<style>
+/* Asistente virtual EduPe y métodos de acceso: diseño integrado y responsive */
+.edupe-auth-methods{margin-top:17px;padding-top:13px;border-top:1px solid #e6eae2}
+.edupe-or{display:flex;align-items:center;gap:9px;color:#829087;font-size:10px;font-weight:700;margin-bottom:11px}
+.edupe-or span{height:1px;background:#e6eae2;flex:1}
+.edupe-auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.edupe-auth-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid #dfe7de;background:#fff;border-radius:11px;color:#29443a;font-size:12px;font-weight:700;transition:border-color .16s,background .16s,transform .16s}
+.edupe-auth-btn:hover{border-color:#9fbea6;background:#f7fbf5;transform:translateY(-1px)}
+.edupe-provider{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:13px;background:#f2f5f0;color:#315c46}
+.edupe-provider.google{color:#4285f4;background:#f3f7ff}.edupe-provider.microsoft{color:#2574b8;background:#eef6fc}.edupe-provider.phone{color:#287454;background:#eff8ee}.edupe-provider.email{color:#9a6930;background:#fff5e8}
+.edupe-register-link{display:block;width:100%;background:transparent;border:0;color:#60786c;font-size:11px;margin-top:12px;padding:8px;cursor:pointer}
+.edupe-register-link b{color:#174e3e}.edupe-auth-foot{font-size:10px!important;line-height:1.5!important;color:#89958e!important;text-align:center;margin:5px 0 0!important}
+#edupe-assistant{font-family:'DM Sans',sans-serif;position:fixed;right:24px;bottom:22px;z-index:1000;color:#24372f}
+.edupe-chat-fab{display:flex;align-items:center;gap:10px;border:0;border-radius:17px;padding:10px 15px 10px 11px;background:#123b36;color:#f5faef;box-shadow:0 12px 34px rgba(12,46,37,.25);cursor:pointer;min-height:58px;position:relative;transition:transform .18s,box-shadow .18s}
+.edupe-chat-fab:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(12,46,37,.3)}
+.edupe-fab-icon{width:37px;height:37px;border-radius:12px;background:#c6ed83;color:#123b36;display:grid;place-items:center;font-size:22px;font-weight:900}
+.edupe-fab-copy{display:grid;text-align:left;gap:2px}.edupe-fab-copy b{font-size:12px}.edupe-fab-copy small{font-size:10px;color:#c1d8ca}
+.edupe-fab-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#b5eb77;border:2px solid #123b36;top:8px;left:39px}
+.edupe-chat-panel{position:absolute;right:0;bottom:72px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 115px));min-height:420px;background:#fff;border:1px solid #e0e8df;border-radius:20px;box-shadow:0 24px 75px rgba(16,46,36,.24);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:edupeChatIn .19s ease-out both}
+.edupe-chat-panel[hidden]{display:none!important}
+.edupe-chat-head{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(120deg,#123b36,#205a4c);color:#fff;flex:none}
+.edupe-chat-avatar{width:39px;height:39px;border-radius:13px;background:#c6ed83;color:#123b36;display:grid;place-items:center;font-size:22px}
+.edupe-chat-title{display:grid;gap:4px;min-width:0;flex:1}.edupe-chat-title b{font-size:13px}.edupe-chat-title small{font-size:10px;color:#d2e3d7;display:flex;align-items:center;gap:6px}
+.edupe-chat-title small i{width:7px;height:7px;background:#b9ed81;border-radius:50%;display:inline-block}
+.edupe-chat-close{border:0;background:#ffffff1c;color:#fff;border-radius:9px;width:31px;height:31px;font-size:20px;line-height:1;cursor:pointer}
+.edupe-chat-context{padding:9px 14px;background:#f3f7ef;color:#65756b;font-size:10px;line-height:1.45;border-bottom:1px solid #edf0e9}
+.edupe-chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.edupe-msg{max-width:93%;font-size:12px;line-height:1.55;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.edupe-msg.assistant{align-self:flex-start;background:#f0f5ed;color:#344b3c;border-bottom-left-radius:5px}
+.edupe-msg.user{align-self:flex-end;background:#164b40;color:#fff;border-bottom-right-radius:5px}
+.edupe-msg-name{display:block;font-size:9px;font-weight:900;letter-spacing:.5px;color:#64846e;margin-bottom:3px}
+.edupe-quick-title{font-size:10px;color:#7f8b82;font-weight:800;margin:2px 0 0}
+.edupe-quick,.edupe-chat-actions{display:flex;flex-wrap:wrap;gap:6px}
+.edupe-quick button,.edupe-chat-actions button{background:#fff;border:1px solid #dce7da;color:#315d45;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer;text-align:left}
+.edupe-quick button:hover,.edupe-chat-actions button:hover{background:#eef7e9;border-color:#a9cba7}
+.edupe-chat-compose{display:flex;gap:8px;padding:11px;border-top:1px solid #e9eee7;background:#fff;flex:none}
+.edupe-chat-compose input{min-width:0;flex:1;border:1px solid #dfe7dd;border-radius:12px;padding:11px 12px;font-size:12px;outline:none}
+.edupe-chat-compose input:focus{border-color:#82ab8b;box-shadow:0 0 0 3px #e9f3e4}
+.edupe-chat-compose button{width:42px;height:42px;border:0;border-radius:12px;background:#174e3e;color:#fff;font-size:19px;cursor:pointer}
+.edupe-chat-foot{padding:0 12px 10px;text-align:center;color:#8a968c;font-size:9px;flex:none}
+.edupe-chat-actions{margin-top:9px}
+.edupe-recaptcha{margin:10px 0;min-height:8px;overflow:auto}
+@keyframes edupeChatIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){#edupe-assistant{right:12px;bottom:12px}.edupe-chat-panel{right:-2px;bottom:68px;width:calc(100vw - 24px);height:min(620px,calc(100dvh - 96px));min-height:380px;border-radius:17px}.edupe-chat-fab{min-height:52px;padding:8px 12px 8px 9px;border-radius:15px}.edupe-fab-icon{width:34px;height:34px}.edupe-msg{font-size:11px}.edupe-chat-context{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.edupe-chat-panel{animation:none!important}.edupe-chat-fab,.edupe-auth-btn{transition:none!important}}
+</style>
+
+<style>
+/* Correcciones v2: scroll en login, avisos visibles, adaptación móvil */
+.login{overflow-y:auto;-webkit-overflow-scrolling:touch;place-items:start center;align-content:start;padding:clamp(12px,4vh,40px) 14px 110px}
+.loginbox{margin:auto 0}
+.toast{z-index:3000!important;max-width:min(92vw,420px);bottom:90px}
+.modalback{z-index:2000!important}
+#edupe-assistant{z-index:1500}
+.edupe-chat-panel{max-height:calc(100dvh - 100px)}
+.edupe-chat-messages{min-height:0;overscroll-behavior:contain}
+@media(max-width:480px){.edupe-auth-grid{grid-template-columns:1fr}.edupe-chat-fab .edupe-fab-copy small{display:none}}
+.role-pill{display:inline-flex;align-items:center;padding:9px 12px;border-radius:11px;background:#edf4ea;color:#315c46;font-size:12px;font-weight:800;border:1px solid #dce8d9}
+</style>
+</head><body><div id="root"></div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script>
+// Firebase Authentication: restablecimiento real de contraseña y acceso por correo.
+const firebaseConfig = {apiKey:"AIzaSyASIeemaZFfbYfL37xNgDwMm05wiQ24c84",authDomain:"edupe-13c36.firebaseapp.com",projectId:"edupe-13c36",storageBucket:"edupe-13c36.firebasestorage.app",messagingSenderId:"99909768037",appId:"1:99909768037:web:aae4432183e55eacea478c"};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const firebaseAuth = firebase.auth();
+
+'use strict';
+const roles=['Administrador','Docente','Capacitador','Coordinador académico','Soporte técnico'];
+const sections=[['dashboard','◈','Resumen'],['courses','▤','Capacitaciones'],['catalog','✧','Explorar e inscribirse'],['learning','◷','Mi progreso'],['users','♙','Usuarios'],['attendance','☑','Asistencia y notas'],['certs','♛','Constancias'],['reports','▥','Analítica'],['tickets','✉','Centro de ayuda'],['support','⚒','Mesa de soporte'],['security','♧','Seguridad y mantenimiento'],['activity','≡','Actividad']];
+const allowed={Administrador:['dashboard','courses','catalog','learning','users','attendance','certs','reports','tickets','security','activity'],Docente:['dashboard','catalog','learning','certs','tickets'],Capacitador:['dashboard','courses','attendance','tickets'], 'Coordinador académico':['dashboard','courses','catalog','learning','attendance','certs','reports','tickets','activity'],'Soporte técnico':['dashboard','tickets','support','security','activity']};
+const defaults={notifications:[{id:1,userId:2,text:'Tu constancia de Evaluación por competencias está lista.',read:false,date:'2026-11-05'},{id:2,userId:1,text:'Nuevo plan de formación pendiente de aprobación.',read:false,date:'2026-11-05'}],users:[{id:1,name:'María López',email:'maria@edupe.demo',role:'Administrador',site:'Lima Centro',type:'Antiguo',active:true},{id:2,name:'Ana Torres',email:'ana@edupe.demo',role:'Docente',site:'Lima Centro',type:'Nuevo',active:true},{id:3,name:'Carlos Ruiz',email:'carlos@edupe.demo',role:'Capacitador',site:'San Isidro',type:'Antiguo',active:true},{id:4,name:'Lucía Pérez',email:'lucia@edupe.demo',role:'Coordinador académico',site:'Miraflores',type:'Reingresante',active:true},{id:5,name:'Marco Díaz',email:'marco@edupe.demo',role:'Soporte técnico',site:'Lima Centro',type:'Antiguo',active:true},{id:6,name:'Rosa Sánchez',email:'rosa@edupe.demo',role:'Docente',site:'Miraflores',type:'Reingresante',active:true}],courses:[{id:1,title:'Inteligencia artificial aplicada al aula',area:'Innovación',site:'Lima Centro',period:'2026-II',hours:40,trainer:3,capacity:35,state:'Activa',icon:'✦',minScore:14,minAttend:80},{id:2,title:'Evaluación por competencias',area:'Pedagogía',site:'Miraflores',period:'2026-II',hours:32,trainer:3,capacity:25,state:'Activa',icon:'◉',minScore:14,minAttend:80},{id:3,title:'Herramientas digitales para enseñar',area:'Tecnología',site:'San Isidro',period:'2026-II',hours:24,trainer:3,capacity:40,state:'Activa',icon:'▣',minScore:13,minAttend:75},{id:4,title:'Diseño de experiencias de aprendizaje',area:'Metodología',site:'Lima Centro',period:'2026-II',hours:30,trainer:3,capacity:30,state:'Borrador',icon:'✎',minScore:14,minAttend:80}],enroll:[{id:1,courseId:1,userId:2,progress:65,attendance:90,score:null},{id:2,courseId:2,userId:2,progress:100,attendance:95,score:18},{id:3,courseId:3,userId:6,progress:100,attendance:85,score:16}],tickets:[{id:1,userId:2,category:'Certificados',priority:'Media',description:'No encuentro mi constancia del curso completado.',status:'Pendiente',assigned:5,solution:'',date:'2026-11-03'},{id:2,userId:6,category:'Inscripciones',priority:'Alta',description:'El formulario de inscripción no muestra el curso.',status:'En proceso',assigned:5,solution:'Revisando el catálogo.',date:'2026-11-04'}],logs:[{date:'2026-11-05',text:'Entorno de demostración inicializado'}],maintenance:[{date:'2026-11-01',type:'Revisión preventiva',notes:'Verificación simulada de módulos',status:'Completado'}]};
+const KEY='edupe_studio_v2';let db;try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch{db=structuredClone(defaults)};for(const k in defaults)if(!Array.isArray(db[k]))db[k]=structuredClone(defaults[k]);let session=null,page='dashboard',filters={},modal=null,toastTimer,demoSession=false;
+const AUTH_KEY='edupe_demo_auth_state_v1',AUTH_LAST_USER='edupe_demo_last_user_v1';let authState={};try{authState=JSON.parse(localStorage.getItem(AUTH_KEY)||'{}')}catch{authState={}};function persistAuth(){localStorage.setItem(AUTH_KEY,JSON.stringify(authState))}function authFor(id){return authState[String(id)]||(authState[String(id)]={attempts:0,locked:false,ticketId:null})}
+const $=s=>document.querySelector(s),escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const u=id=>db.users.find(x=>x.id==id),c=id=>db.courses.find(x=>x.id==id),myEnroll=()=>db.enroll.filter(x=>x.userId===session.id),date=()=>new Date().toISOString().slice(0,10),save=()=>{localStorage.setItem(KEY,JSON.stringify(db))},log=t=>{const actor=session?`[${session.role}: ${session.name}] `:'';db.logs.unshift({date:date(),text:actor+t});db.logs=db.logs.slice(0,100);save()},pushNotif=(uid,text)=>{db.notifications.unshift({id:idFor(db.notifications),userId:uid,text,read:false,date:date()});save()},notify=t=>{let old=$('.toast');if(old)old.remove();let n=document.createElement('div');n.className='toast';n.textContent=t;document.body.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),3200)},idFor=a=>Math.max(0,...a.map(x=>x.id))+1;
+function nav(id){if(!allowed[session.role].includes(id)){notify('Esta sección no está disponible para tu rol');return}page=id;filters={};render()}
+function tag(text){let t=String(text);return `<span class="pill ${/Pendiente|Borrador|Media|En proceso/.test(t)?'orange':/Alta|Inactivo|Rechazado/.test(t)?'red':/Cerrado|Finalizada/.test(t)?'gray':''}">${escapeHTML(t)}</span>`}
+function btn(text,action,cls=''){return `<button class="btn ${cls}" onclick="${action}">${text}</button>`}
+function section(title,desc,action=''){return `<div class="heading"><div><div class="eyebrow">EduPe / ${escapeHTML(session.role)}</div><h2>${title}</h2><p>${desc}</p></div>${action}</div>`}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="empty">No hay resultados para mostrar.</td></tr>`}</tbody></table></div>`}
+function stat(icon,label,n){return `<div class="card stat"><span class="bubble">${icon}</span><div class="num">${n}</div><div class="label">${label}</div></div>`}
+function courseCard(x,mode){let count=db.enroll.filter(e=>e.courseId===x.id).length, mine=db.enroll.find(e=>e.courseId===x.id&&e.userId===session.id),canEnroll=session.role==='Docente';return `<div class="card course"><div class="banner"><span>${x.icon||'✦'}</span><span style="font-size:11px;font-weight:800">${escapeHTML(x.area)}</span></div><div>${tag(x.state)} <span class="sub">${escapeHTML(x.period)}</span></div><h3>${escapeHTML(x.title)}</h3><div class="meta">⌁ ${escapeHTML(x.site)} &nbsp; · &nbsp; ${x.hours} horas<br>◉ ${count}/${x.capacity} participantes · ${escapeHTML(u(x.trainer)?.name||'Por asignar')}</div>${mode==='catalog'?(canEnroll?btn(mine?'Ya estás inscrito':count>=x.capacity?'Cupos agotados':'Inscribirme',`enrollCourse(${x.id})`,mine||count>=x.capacity?'alt':''):btn('Ver información',`showCourse(${x.id})`,'alt')):btn('Ver detalles',`showCourse(${x.id})`,'alt')}</div>`}
+function dashboard(){let isDoc=session.role==='Docente',en=myEnroll(),completed=db.enroll.filter(e=>e.progress>=100&&e.score>= (c(e.courseId)?.minScore||14)&&e.attendance>=(c(e.courseId)?.minAttend||80));let cards=isDoc?[stat('▤','Mis capacitaciones',en.length),stat('◷','Cursos completados',en.filter(x=>x.progress===100).length),stat('♛','Constancias disponibles',en.filter(e=>completed.includes(e)).length),stat('✉','Mis incidencias',db.tickets.filter(t=>t.userId===session.id).length)]:[stat('♙','Docentes registrados',db.users.filter(x=>x.role==='Docente').length),stat('▤','Capacitaciones activas',db.courses.filter(x=>x.state==='Activa').length),stat('◷','Inscripciones totales',db.enroll.length),stat('✉','Incidencias abiertas',db.tickets.filter(x=>!['Resuelto','Cerrado'].includes(x.status)).length)];let progress=isDoc?en:db.enroll;return `<div class="hero"><div><div class="eyebrow" style="color:#d3f09d">Tu espacio de aprendizaje y gestión</div><h1>Hola, ${escapeHTML(session.name.split(' ')[0])}.<br>Todo en orden, todo en un lugar.</h1><p>Organiza capacitaciones, descubre avances reales y resuelve incidencias sin perderte entre hojas de cálculo.</p><div class="quick" style="margin-top:18px">${btn(isDoc?'Explorar cursos':'Ver capacitaciones',`nav('${isDoc?'catalog':'courses'}')`,'alt')}${btn('Solicitar ayuda',"nav('tickets')",'ghost')}</div></div><div class="heroicon">✳</div></div><div class="heading"><div><h2>Tu panorama</h2><p>Resumen de tu actividad y avance</p></div></div><div class="grid">${cards.join('')}</div><div class="heading"><div><h2>Lo que importa hoy</h2><p>Seguimiento de aprendizaje y próximos pasos</p></div></div><div class="two"><div class="card"><h3>${isDoc?'Mis avances':'Seguimiento de capacitaciones'}</h3><p class="sub">Progreso de participantes en los cursos</p>${progress.length?progress.slice(0,6).map(e=>`<div class="listrow"><div style="flex:1"><b style="font-size:12px">${escapeHTML(c(e.courseId)?.title||'Curso')}</b><div class="sub">${isDoc?'Tu progreso':escapeHTML(u(e.userId)?.name||'Docente')} · ${e.progress}% completado</div><div class="progress" style="margin-top:8px"><span style="width:${Math.min(100,e.progress)}%"></span></div></div><span class="pill">${e.progress}%</span></div>`).join(''):'<div class="empty">Aún no hay inscripciones</div>'}</div><div class="card"><h3>Centro de acciones</h3><p class="sub">Accesos útiles según tu rol</p><div style="display:grid;gap:12px;margin-top:20px">${allowed[session.role].filter(x=>!['dashboard','activity'].includes(x)).slice(0,6).map(id=>`<button class="btn ghost" style="justify-content:space-between" onclick="nav('${id}')">${sections.find(s=>s[0]===id)?.[2]} <span>↗</span></button>`).join('')}</div></div></div>`}
+function courses(){let canEdit=session.role==='Administrador';let active=db.courses.filter(x=>x.state==='Activa').length;let drafts=db.courses.filter(x=>x.state==='Borrador').length;let enrolled=db.enroll.length;return section('Gestión de capacitaciones','Organiza cursos, consulta sus responsables y revisa la participación.',canEdit?btn('+ Crear capacitación',"openModal('course')"):'')+`<div class="courseoverview"><div class="overviewcard"><span class="overviewicon">▤</span><div><b>${db.courses.length}</b><small>Capacitaciones registradas</small></div></div><div class="overviewcard"><span class="overviewicon">✓</span><div><b>${active}</b><small>Disponibles actualmente</small></div></div><div class="overviewcard"><span class="overviewicon">◎</span><div><b>${enrolled}</b><small>Inscripciones registradas</small></div></div></div><div class="courseintro"><div><b>Tu catálogo académico</b><p>Selecciona <strong>Ver</strong> para consultar el curso, su sede, cupos y criterios de aprobación. Puedes buscar o filtrar para encontrarlo rápidamente.</p></div><span class="courseintroicon">⌕</span></div><div class="toolbar"><input aria-label="Buscar capacitaciones" class="search" placeholder="Buscar por nombre..." oninput="filters.q=this.value.toLowerCase();refreshContent()"><select aria-label="Filtrar por estado" class="search" style="max-width:190px" onchange="filters.state=this.value;refreshContent()"><option value="">Todos los estados</option><option>Activa</option><option>Borrador</option><option>Finalizada</option></select></div><div id="results">${coursesResults()}</div>`}
+function coursesResults(){let rows=db.courses.filter(x=>(!filters.q||x.title.toLowerCase().includes(filters.q))&&(!filters.state||x.state===filters.state));return `<div class="card">${table(['Capacitación','Área / sede','Periodo','Cupos','Estado','Acciones'],rows.map(x=>[escapeHTML(x.title),`${escapeHTML(x.area)}<div class="sub">${escapeHTML(x.site)}</div>`,escapeHTML(x.period),`${db.enroll.filter(e=>e.courseId===x.id).length}/${x.capacity}`,tag(x.state),btn('Ver',`showCourse(${x.id})`,'small alt')+(session.role==='Administrador'?' '+btn('Editar',`openModal('course',${x.id})`,'small ghost'):'')]))}</div>`}
+function catalog(){return section('Explora nuevas posibilidades','Capacitaciones disponibles para fortalecer tus habilidades docentes.')+`<div class="toolbar"><input class="search" placeholder="Buscar por nombre..." oninput="filters.q=this.value.toLowerCase();refreshContent()"><select class="search" style="max-width:190px" onchange="filters.site=this.value;refreshContent()"><option value="">Todas las sedes</option>${[...new Set(db.courses.map(x=>x.site))].map(x=>`<option>${escapeHTML(x)}</option>`).join('')}</select><select class="search" style="max-width:190px" onchange="filters.area=this.value;refreshContent()"><option value="">Todas las áreas</option>${[...new Set(db.courses.map(x=>x.area))].map(x=>`<option>${escapeHTML(x)}</option>`).join('')}</select></div><div id="results">${catalogResults()}</div>`}
+function catalogResults(){return `<div class="three">${db.courses.filter(x=>x.state==='Activa'&&(!filters.q||x.title.toLowerCase().includes(filters.q))&&(!filters.site||x.site===filters.site)&&(!filters.area||x.area===filters.area)).map(x=>courseCard(x,'catalog')).join('')||'<div class="card empty">No hay capacitaciones disponibles con esos filtros.</div>'}</div>`}
+function learning(){let list=myEnroll();return section('Mi ruta de aprendizaje','Consulta tu avance, asistencia y resultados en cada capacitación.')+`<div class="three">${list.map(e=>{let x=c(e.courseId);return `<div class="card"><span class="eyebrow">${escapeHTML(x?.area||'Curso')}</span><h3 style="margin:13px 0">${escapeHTML(x?.title||'Capacitación')}</h3><div class="listrow"><span class="sub">Progreso</span><b>${e.progress}%</b></div><div class="progress"><span style="width:${e.progress}%"></span></div><div class="listrow"><span class="sub">Asistencia</span><b>${e.attendance}%</b></div><div class="listrow"><span class="sub">Calificación</span><b>${e.score??'Pendiente'}</b></div>${e.progress===100&&e.score>=x.minScore&&e.attendance>=x.minAttend?tag('Aprobado'):tag(e.progress===100?'Revisión pendiente':'En proceso')}<div style="margin-top:15px">${btn('Ver capacitación',`showCourse(${x.id})`,'alt')}</div></div>`}).join('')||'<div class="card empty">Todavía no tienes capacitaciones. ¡Explora el catálogo!</div>'}</div>`}
+function users(){return section('Personas y permisos','Gestiona cuentas, sedes, tipo de docente y responsabilidades.',btn('+ Agregar usuario',"openModal('user')"))+`<div class="toolbar"><input class="search" placeholder="Buscar por nombre o correo..." oninput="filters.q=this.value.toLowerCase();refreshContent()"><select class="search" style="max-width:190px" onchange="filters.role=this.value;refreshContent()"><option value="">Todos los roles</option>${roles.map(r=>`<option>${r}</option>`).join('')}</select></div><div id="results">${usersResults()}</div>`}
+function usersResults(){let list=db.users.filter(x=>(!filters.q||`${x.name} ${x.email}`.toLowerCase().includes(filters.q))&&(!filters.role||x.role===filters.role));return `<div class="card">${table(['Usuario','Rol','Sede','Clasificación','Estado','Acciones'],list.map(x=>[`<b>${escapeHTML(x.name)}</b><div class="sub">${escapeHTML(x.email)}</div>`,escapeHTML(x.role),escapeHTML(x.site),tag(x.type),tag(x.active?'Activo':'Inactivo'),btn('Editar',`openModal('user',${x.id})`,'small alt')+' '+btn(x.active?'Desactivar':'Activar',`toggleUser(${x.id})`,'small ghost')]))}</div>`}
+function attendance(){let list=db.enroll.filter(e=>session.role==='Administrador'||c(e.courseId)?.trainer===session.id);return section('Asistencia y evaluaciones','Registra resultados y comprueba los requisitos de aprobación.')+`<div class="card">${table(['Docente','Capacitación','Avance','Asistencia','Nota','Resultado','Acción'],list.map(e=>[escapeHTML(u(e.userId)?.name),escapeHTML(c(e.courseId)?.title),`${e.progress}%`,`${e.attendance}%`,e.score??'—',e.progress===100&&e.score>=c(e.courseId).minScore&&e.attendance>=c(e.courseId).minAttend?tag('Aprobado'):tag('En proceso'),btn('Registrar',`openModal('grade',${e.id})`,'small alt')]))}</div><div class="notice" style="margin-top:15px">Las notas se registran en escala de 0 a 20. La constancia se habilita cuando se alcanza el avance, la nota mínima y la asistencia mínima definidos para cada curso.</div>`}
+function certs(){let list=session.role==='Docente'?myEnroll():db.enroll;return section('Constancias digitales','La emisión se habilita únicamente cuando se cumplen los criterios del curso.')+`<div class="card">${table(['Participante','Capacitación','Progreso','Resultado','Constancia'],list.map(e=>{let x=c(e.courseId),ok=e.progress===100&&e.score>=x.minScore&&e.attendance>=x.minAttend;return [escapeHTML(u(e.userId)?.name),escapeHTML(x.title),`${e.progress}%`,ok?tag('Aprobado'):tag('Pendiente'),ok?btn('Ver / imprimir',`showCert(${e.id})`,'small alt'):'<span class="sub">No disponible</span>']}))}</div>`}
+function reports(){let approved=db.enroll.filter(e=>e.progress===100&&e.score>=c(e.courseId).minScore&&e.attendance>=c(e.courseId).minAttend),avg=db.enroll.length?Math.round(db.enroll.reduce((s,e)=>s+e.progress,0)/db.enroll.length):0;return section('Analítica con propósito','Convierte la información de capacitación en decisiones.',btn('↓ Exportar CSV',"exportCSV()"))+`<div class="grid">${stat('♙','Docentes',db.users.filter(x=>x.role==='Docente').length)}${stat('▤','Cursos activos',db.courses.filter(x=>x.state==='Activa').length)}${stat('◷','Avance promedio',avg+'%')}${stat('♛','Constancias habilitadas',approved.length)}</div><div class="two" style="margin-top:16px"><div class="card"><h3>Participación por capacitación</h3><p class="sub">Número de inscripciones registradas</p><div class="mini-bars">${db.courses.map(x=>{let n=db.enroll.filter(e=>e.courseId===x.id).length;return `<div title="${escapeHTML(x.title)}: ${n}"><b style="font-size:11px">${n}</b><i style="height:${Math.max(8,n*45)}px"></i><small>${escapeHTML(x.area.slice(0,9))}</small></div>`}).join('')}</div></div><div class="card"><h3>Indicadores accionables</h3><p class="sub">Identifica qué requiere atención</p>${[['Participantes pendientes',db.enroll.filter(e=>e.progress<100).length],['Cursos sin inscritos',db.courses.filter(x=>!db.enroll.some(e=>e.courseId===x.id)).length],['Evaluaciones sin nota',db.enroll.filter(e=>e.score==null).length],['Incidencias abiertas',db.tickets.filter(t=>!['Cerrado','Resuelto'].includes(t.status)).length]].map(([k,v])=>`<div class="listrow"><span>${k}</span><b>${v}</b></div>`).join('')}</div></div><div class="card" style="margin-top:16px"><h3>Seguimiento por sede y curso</h3>${table(['Curso','Sede','Periodo','Inscritos','Promedio de avance'],db.courses.map(x=>{let e=db.enroll.filter(v=>v.courseId===x.id);return [escapeHTML(x.title),escapeHTML(x.site),escapeHTML(x.period),e.length,(e.length?Math.round(e.reduce((s,z)=>s+z.progress,0)/e.length):0)+'%']}))}</div>`}
+function tickets(){let list=session.role==='Soporte técnico'||session.role==='Administrador'?db.tickets:db.tickets.filter(x=>x.userId===session.id);return section('Centro de ayuda','Reporta problemas y consulta su solución sin perder el seguimiento.',btn('+ Reportar incidencia',"openModal('ticket')"))+`<div class="grid">${stat('✉','Tickets visibles',list.length)}${stat('◷','Pendientes',list.filter(t=>t.status==='Pendiente').length)}${stat('⚒','En proceso',list.filter(t=>t.status==='En proceso').length)}${stat('✓','Resueltos',list.filter(t=>['Resuelto','Cerrado'].includes(t.status)).length)}</div><div class="card" style="margin-top:16px">${table(['Ticket','Tipo de problema','Prioridad','Fecha','Estado','Detalle'],list.map(t=>[`#ED-${String(t.id).padStart(4,'0')}`,escapeHTML(t.category),tag(t.priority),escapeHTML(t.date),tag(t.status),btn('Ver',`showTicket(${t.id})`,'small alt')]))}</div>`}
+function support(){let open=db.tickets.filter(t=>!['Resuelto','Cerrado'].includes(t.status));return section('Mesa de soporte','Prioriza incidencias, asigna responsables y deja constancia de cada solución.')+`<div class="grid">${stat('✉','Incidencias abiertas',open.length)}${stat('⚑','Prioridad alta',open.filter(t=>t.priority==='Alta').length)}${stat('◷','En revisión / proceso',open.filter(t=>['En revisión','En proceso'].includes(t.status)).length)}${stat('✓','Resueltas',db.tickets.filter(t=>t.status==='Resuelto'||t.status==='Cerrado').length)}</div><div class="notice" style="margin:16px 0">Acceso limitado: soporte gestiona incidencias y mantenimiento. No puede consultar calificaciones ni modificar cuentas o roles.</div><div class="toolbar"><select class="search" style="max-width:190px" onchange="filters.supportStatus=this.value;refreshContent()"><option value="">Todos los estados</option>${['Pendiente','En revisión','En proceso','Resuelto','Cerrado'].map(x=>`<option>${x}</option>`).join('')}</select><select class="search" style="max-width:180px" onchange="filters.supportPriority=this.value;refreshContent()"><option value="">Todas las prioridades</option>${['Alta','Media','Baja'].map(x=>`<option>${x}</option>`).join('')}</select></div><div class="card">${table(['Ticket','Reportado por','Problema','Prioridad','Estado','Responsable','Acciones'],db.tickets.filter(t=>(!filters.supportStatus||t.status===filters.supportStatus)&&(!filters.supportPriority||t.priority===filters.supportPriority)).map(t=>[`#ED-${String(t.id).padStart(4,'0')}`,escapeHTML(u(t.userId)?.name||'Usuario'),escapeHTML(t.category),tag(t.priority),tag(t.status),escapeHTML(u(t.assigned)?.name||'Sin asignar'),btn('Gestionar',`openModal('resolve',${t.id})`,'small alt')]))}</div><div class="heading"><div><h2>Mantenimiento reciente</h2><p>Registro de intervenciones realizadas o planificadas.</p></div>${btn('+ Registrar mantenimiento',"openModal('maintenance')",'alt')}</div><div class="card">${table(['Fecha','Actividad','Estado'],db.maintenance.slice(0,8).map(x=>[escapeHTML(x.date),escapeHTML(x.type),tag(x.status)]))}</div>`}
+function security(){if(session.role==='Soporte técnico')return section('Mantenimiento técnico','Consulta y registra intervenciones autorizadas sin acceder a información académica.')+`<div class="notice">Tu perfil no puede descargar respaldos generales, administrar usuarios ni consultar calificaciones. Las operaciones sensibles quedan reservadas a administración.</div><div class="card" style="margin-top:16px"><h3>Historial de mantenimiento</h3>${table(['Fecha','Actividad','Observaciones','Estado'],db.maintenance.map(x=>[escapeHTML(x.date),escapeHTML(x.type),escapeHTML(x.notes||'—'),tag(x.status)]))}</div><div style="margin-top:16px">${btn('+ Registrar mantenimiento',"openModal('maintenance')")}</div>`;return section('Seguridad y continuidad','Administra los accesos, respaldos y tareas de mantenimiento.')+`<div class="three"><div class="card"><div class="bubble">♧</div><h3 style="margin-top:14px">Permisos por rol</h3><p class="sub">Cada perfil cuenta con funciones según sus responsabilidades.</p>${btn('Ver roles',"openModal('permissions')",'alt')}</div><div class="card"><div class="bubble">▣</div><h3 style="margin-top:14px">Respaldo de datos</h3><p class="sub">Descarga una copia de los datos registrados en EduPe.</p>${btn('Descargar respaldo',"backup()",'alt')}<label class="btn ghost" style="margin-top:8px">Restaurar respaldo JSON<input type="file" accept="application/json,.json" onchange="restoreBackup(this)" hidden></label></div><div class="card"><div class="bubble">⚒</div><h3 style="margin-top:14px">Mantenimiento</h3><p class="sub">Registra intervenciones técnicas realizadas o planificadas.</p>${btn('Registrar mantenimiento',"openModal('maintenance')",'alt')}</div></div><div class="two" style="margin-top:16px"><div class="card"><h3>Historial de mantenimiento</h3>${table(['Fecha','Actividad','Estado'],db.maintenance.map(x=>[escapeHTML(x.date),escapeHTML(x.type),tag(x.status)]))}</div><div class="card"><h3>Estado de los servicios</h3><div class="listrow"><span>Acceso mediante correo</span>${tag('Disponible')}</div><div class="listrow"><span>Verificación por SMS</span>${tag('Disponible al vincular el celular')}</div><div class="listrow"><span>Datos compartidos entre usuarios</span>${tag('Pendiente')}</div><div class="listrow"><span>Respaldos automáticos</span>${tag('Pendiente')}</div><p class="sub">La habilitación completa de estos servicios forma parte de la siguiente etapa del proyecto.</p></div></div>`}
+function activity(){return section('Registro de actividad','Consulta las acciones registradas en la plataforma.')+`<div class="card">${table(['Fecha','Evento'],db.logs.map(x=>[escapeHTML(x.date),escapeHTML(x.text)]))}</div>`}
+const views={dashboard,courses,catalog,learning,users,attendance,certs,reports,tickets,support,security,activity};
+
+const navGroups=[
+ ['Principal',['dashboard','journey']],
+ ['Planificación',['needs','plans','schedule']],
+ ['Capacitaciones',['courses','catalog','sessions','learning','attendance','certs']],
+ ['Gestión y ayuda',['users','reports','tickets','support','security','activity']]
+];
+let collapsedGroups={};
+function toggleGroup(name){collapsedGroups[name]=!collapsedGroups[name];render()}
+function buildSidebar(menu){
+ return `<div class="navarea"><div class="navgroup">TU ESPACIO</div>${navGroups.map(([group,ids])=>{
+ let items=menu.filter(([id])=>ids.includes(id));if(!items.length)return '';
+ let closed=collapsedGroups[group]===true;
+ return `<div class="navcluster"><button class="groupheading" aria-expanded="${!closed}" onclick="toggleGroup('${group}')"><span>${group}</span><span class="chevron">${closed?'＋':'⌄'}</span></button>${closed?'':`<div class="groupitems">${items.map(([id,ico,label])=>`<button class="navbtn ${page===id?'active':''}" onclick="nav('${id}')"><span class="symbol">${ico}</span><span>${label}</span></button>`).join('')}</div>`}</div>`;
+ }).join('')}</div>`;
+}
+function render(){if(!session){renderLogin();return}if(!allowed[session.role].includes(page))page='dashboard';let menu=sections.filter(x=>allowed[session.role].includes(x[0]));$('#root').innerHTML=`<div class="app"><aside class="sidebar"><div class="brand"><div class="brandmark">ep.</div><div><strong>edupe</strong><small>Campus operations</small></div></div>${buildSidebar(menu)}<div class="sidefoot"><strong>✦ Diseñado para avanzar</strong><p>Un espacio donde las capacitaciones se convierten en resultados medibles.</p><button class="btn alt small" onclick="logout()">Cerrar sesión ↗</button></div></aside><main class="main"><div class="mobilebar">${menu.map(([id,ico,label])=>`<button class="${page===id?'active':''}" onclick="nav('${id}')">${ico} ${label}</button>`).join('')}</div><header class="topbar"><div><b style="font-family:Manrope">${escapeHTML(sections.find(x=>x[0]===page)?.[2])}</b><br><small>${demoSession?'Vista de prueba · '+escapeHTML(session.role):'EduPe · Gestión docente'}</small></div><div class="actions"><button class="btn ghost small" style="position:relative" onclick="showNotifications()">🔔 <span id="notifBadge">${db.notifications.filter(n=>n.userId===session.id&&!n.read).length}</span></button>${demoSession?`<select class="rolepicker" aria-label="Cambiar perfil de demostración" onchange="switchUser(this.value)">${db.users.filter(x=>x.active).map(x=>`<option value="${x.id}" ${x.id===session.id?'selected':''}>${escapeHTML(x.name)} · ${escapeHTML(x.role)}</option>`).join('')}</select>`:`<span class="role-pill">${escapeHTML(session.role)}</span>`}<div class="avatar">${escapeHTML(session.name.split(' ').map(x=>x[0]).slice(0,2).join(''))}</div></div></header><div class="content">${views[page]()}<div class="footer">EduPe · Gestión y seguimiento de capacitaciones docentes.</div></div></main></div>`}
+function refreshContent(){let r=$('#results');if(r)r.innerHTML=page==='courses'?coursesResults():page==='catalog'?catalogResults():usersResults()}
+function renderLogin(){
+  $('#root').innerHTML=`<div class="login"><div class="loginbox"><div class="brandmark" style="display:inline-block">ep.</div><h1>Bienvenido a EduPe</h1><p>Ingresa para consultar tus capacitaciones, avances y constancias.</p><div class="field"><label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" placeholder="correo@institucion.edu.pe" autocomplete="username" required></div><div class="field"><label for="loginPass">Contraseña</label><input id="loginPass" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div><button class="btn" onclick="login()">Iniciar sesión →</button><p style="text-align:center;margin:14px 0 0"><a href="#" onclick="event.preventDefault();recoverPass()" style="color:var(--green);font-weight:700">¿Olvidaste tu contraseña?</a></p></div></div>`;
+}
+function renderIdentityHelp(userId){let person=u(userId),a=authFor(userId),existing=a.ticketId?db.tickets.find(t=>t.id===a.ticketId):null;$('#root').innerHTML=`<div class="login"><div class="loginbox"><div class="brandmark" style="display:inline-block">ep.</div><div class="eyebrow" style="margin-top:18px">Protección de cuenta</div><h1>Validemos tu identidad</h1><p>Se registraron tres intentos fallidos para <b>${escapeHTML(person?.name||'la cuenta seleccionada')}</b>. El acceso se encuentra bloqueado temporalmente. Solicita una revisión al equipo de soporte para continuar.</p><div class="notice" style="border-color:#f1c7a9;background:#fff5ed;color:#8b4d27;margin:16px 0">🔒 Acceso bloqueado · Intentos fallidos: 3 de 3. Volver al inicio no elimina el bloqueo. No compartas tu contraseña ni códigos de verificación.</div>${existing?`<div class="card"><b>Solicitud #ED-${String(existing.id).padStart(4,'0')}</b><p>Equipo: ${escapeHTML(existing.category.replace('Validación de identidad - ','')||'Soporte')}</p><p>Estado: ${escapeHTML(existing.status)}</p><p class="sub">${existing.status==='Resuelto'?'La solicitud fue atendida. Ya puedes volver al inicio de sesión.':'La solicitud está registrada. El equipo de soporte todavía debe revisar la solicitud.'}</p>${existing.status==='Resuelto'?`<button class="btn" onclick="completeUnlock(${userId})">Continuar al inicio de sesión →</button>`:''}</div>`:`<form onsubmit="submitIdentityRequest(event,${userId})"><div class="field"><label>Correo institucional registrado</label><input name="email" type="email" required placeholder="${escapeHTML(person?.email||'usuario@edupe.demo')}"></div><div class="field"><label>¿Con quién necesitas ayuda?</label><select name="team"><option value="Asesor de soporte">Asesor de soporte</option><option value="Mantenimiento">Equipo de mantenimiento</option></select></div><div class="field"><label>Describe el problema</label><textarea name="description" required minlength="10" maxlength="500" rows="3" placeholder="Explica brevemente qué ocurrió (10 a 500 caracteres)"></textarea></div><button class="btn" style="width:100%">Registrar solicitud de validación →</button></form>`}<p style="text-align:center;margin-top:18px"><a href="#" onclick="event.preventDefault();notify('El acceso continúa bloqueado hasta completar el proceso de validación')" style="color:var(--green);font-weight:700">¿Necesitas ayuda?</a></p><div class="notice">Tu solicitud quedó registrada. Puedes consultar su estado en esta pantalla.</div></div></div>`}
+function submitIdentityRequest(ev,userId){ev.preventDefault();let d=Object.fromEntries(new FormData(ev.target)),person=u(userId);if(!person||d.email.trim().toLowerCase()!==person.email.toLowerCase()){notify('El correo no coincide con el registrado para la cuenta seleccionada.');return}if(d.description.trim().length<10){notify('Describe el problema con al menos 10 caracteres.');return}let id=idFor(db.tickets);db.tickets.unshift({id,userId:Number(userId),category:'Validación de identidad - '+d.team,priority:'Alta',description:'Solicitud de acceso bloqueado. Correo registrado: '+d.email+'. Detalle: '+d.description.trim(),status:'Pendiente',assigned:5,solution:'Pendiente de revisión de identidad. No se ha desbloqueado la cuenta.',date:date()});authFor(userId).ticketId=id;save();persistAuth();log('Solicitud de validación de identidad creada: ED-'+String(id).padStart(4,'0'));renderIdentityHelp(userId);notify('Solicitud registrada. Guarda tu número de seguimiento.')}
+function completeUnlock(userId){let a=authFor(userId),t=a.ticketId?db.tickets.find(x=>x.id===a.ticketId):null;if(!t||t.status!=='Resuelto'){notify('Soporte todavía no ha resuelto la solicitud.');return}a.attempts=0;a.locked=false;a.ticketId=null;persistAuth();renderLogin();notify('Acceso restablecido por soporte.')}
+function showNotifications(){let mine=db.notifications.filter(n=>n.userId===session.id);mine.forEach(n=>n.read=true);save();render();showModal(`<h2>Notificaciones (${mine.length})</h2><p class="sub">Avisos relacionados con tu actividad en EduPe.</p>${mine.length?mine.map(n=>`<div class="listrow"><span>${escapeHTML(n.text)}</span><small class="sub">${escapeHTML(n.date)}</small></div>`).join(''):'<div class="empty">No tienes notificaciones nuevas.</div>'}<div style="margin-top:15px">${btn('Cerrar','closeModal()','alt')}</div>`)}
+function demoPasswords(){try{return JSON.parse(localStorage.getItem('edupe_demo_passwords_v1')||'{}')}catch{return {}}}
+function demoSetPassword(id,password){const p=demoPasswords();p[String(id)]=password;localStorage.setItem('edupe_demo_passwords_v1',JSON.stringify(p))}
+function demoPassword(id){return demoPasswords()[String(id)]||'123456'}
+function demoCode(){return String(Math.floor(100000+Math.random()*900000))}
+function startDemoOtp(id,mode='login'){const code=demoCode();authState[String(id)]=authState[String(id)]||{attempts:0,locked:false,ticketId:null};authState[String(id)].otp={code,expires:Date.now()+5*60*1000,mode};persistAuth();showModal(`<h2>Verificación por código</h2><p class="sub">Ingresa el código de verificación para continuar.</p><div class="notice">Código de verificación: <b style="font-size:20px;letter-spacing:3px">${code}</b><br>Vence en 5 minutos.</div><div class="field"><label for="demoOtpCode">Código de 6 dígitos</label><input id="demoOtpCode" name="demoOtpCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000"></div><button type="button" class="btn" onclick="verifyDemoOtp(${id},'${mode}',document.getElementById('demoOtpCode').value)">Verificar código →</button><button class="btn alt" style="margin-top:8px" onclick="closeModal()">Cancelar</button>`)}
+function verifyDemoOtp(id,mode,code){const a=authFor(id),otp=a.otp;if(!otp||otp.mode!==mode||Date.now()>otp.expires){delete a.otp;persistAuth();notify('El código venció. Solicita uno nuevo.');return}if(String(code).trim()!==otp.code){notify('Código incorrecto. Revisa e inténtalo de nuevo.');return}delete a.otp;persistAuth();closeModal();if(mode==='login'){a.attempts=0;persistAuth();session=u(Number(id));page='dashboard';render();notify('Código verificado. Sesión iniciada.')}else{showModal(`<h2>Crear nueva contraseña</h2><p class="sub">Código verificado. Elige una clave para esta demostración.</p><form onsubmit="event.preventDefault();saveDemoPassword(${id},this.password.value,this.confirm.value)"><div class="field"><label>Nueva contraseña</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field"><label>Confirmar contraseña</label><input name="confirm" type="password" minlength="8" required autocomplete="new-password"></div><button class="btn">Guardar contraseña</button></form>`);}}
+function saveDemoPassword(id,password,confirm){if(password!==confirm){notify('Las contraseñas no coinciden.');return}if(password.length<8){notify('Usa al menos 8 caracteres.');return}demoSetPassword(id,password);closeModal();notify('Contraseña de demostración actualizada. Ya puedes iniciar sesión.')}
+function recoverPass(){showModal(`<h2>Recuperar acceso</h2><p class="sub">Escribe el correo electrónico registrado en tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.</p><form onsubmit="event.preventDefault();sendFirebaseRecovery(this.email.value)"><div class="formgrid"><label class="field span2">Correo electrónico<input name="email" type="email" required autocomplete="email" placeholder="tu correo registrado"></label></div><button class="btn">Enviar enlace de recuperación →</button></form><p class="sub" style="margin-top:12px">Revisa también las carpetas de spam o correo no deseado.</p>`)}
+async function sendFirebaseRecovery(email){const clean=String(email||'').trim();if(!clean){notify('Escribe tu correo electrónico.');return}try{await firebaseAuth.sendPasswordResetEmail(clean);closeModal();showModal(`<h2>Revisa tu correo</h2><p>Si el correo está registrado, recibirás un enlace para restablecer la contraseña.</p><div class="notice">Abre el mensaje desde tu correo y sigue el enlace. Después podrás iniciar sesión en EduPe con tu nueva contraseña.</div><div style="margin-top:16px"><button class="btn" onclick="closeModal()">Entendido</button></div>`)}catch(err){console.error('Firebase password reset:',err);notify('No se pudo procesar la solicitud. Comprueba tu conexión y revisa el correo ingresado.')}}
+async function login(){
+  const email=$('#loginEmail')?.value.trim();
+  const password=$('#loginPass')?.value;
+  if(!email||!password){notify('Ingresa tu correo y contraseña.');return}
+  try{
+    const credential=await firebaseAuth.signInWithEmailAndPassword(email,password);
+    if(!credential.user.emailVerified){
+      window.EduPeAssistant?.showVerificationRequired();
+      return;
+    }
+    window.EduPeAssistant?.acceptAuthUser(credential.user);
+  }catch(err){
+    console.error('Firebase sign in:',err);
+    notify(window.EduPeAssistant?.authErrorMessage?.(err,'No se pudo iniciar sesión. Revisa tus datos y vuelve a intentarlo.')||'No se pudo iniciar sesión. Revisa tus datos y vuelve a intentarlo.');
+  }
+}
+function switchUser(id){
+  if(!demoSession){notify('El perfil de una cuenta institucional no se puede cambiar desde aquí.');return}
+  const profile=u(Number(id));if(!profile||!profile.active)return;
+  session=profile;page='dashboard';render();notify('Perfil de demostración: '+session.role);
+}
+function logout(){
+  const wasDemo=demoSession;demoSession=false;session=null;
+  if(!wasDemo&&firebaseAuth?.currentUser)firebaseAuth.signOut().catch(err=>console.warn('Firebase sign out:',err));
+  render();
+}
+function enrollCourse(id){if(session.role!=='Docente')return notify('Solo el rol Docente puede inscribirse');let x=c(id);if(db.enroll.some(e=>e.courseId===id&&e.userId===session.id))return notify('Ya estás inscrito');if(db.enroll.filter(e=>e.courseId===id).length>=x.capacity)return notify('No quedan cupos');db.enroll.push({id:idFor(db.enroll),courseId:id,userId:session.id,progress:0,attendance:0,score:null});log(session.name+' se inscribió en '+x.title);pushNotif(session.id,'Inscripción confirmada en: '+x.title);if(x.trainer)pushNotif(x.trainer,'Nuevo docente inscrito en '+x.title+': '+session.name);render();notify('¡Inscripción registrada!')}
+function toggleUser(id){let x=u(id);if(id===session.id)return notify('No puedes desactivar tu propia cuenta');x.active=!x.active;log('Cuenta '+x.name+': '+(x.active?'activada':'desactivada'));render()}
+function showCourse(id){let x=c(id),n=db.enroll.filter(e=>e.courseId===id).length;showModal(`<h2>${escapeHTML(x.title)}</h2><p class="sub">${escapeHTML(x.area)} · ${escapeHTML(x.site)} · ${escapeHTML(x.period)}</p><div class="listrow"><span>Duración</span><b>${x.hours} horas</b></div><div class="listrow"><span>Capacitador</span><b>${escapeHTML(u(x.trainer)?.name||'Pendiente')}</b></div><div class="listrow"><span>Participantes</span><b>${n}/${x.capacity}</b></div><div class="listrow"><span>Nota mínima</span><b>${x.minScore}/20</b></div><div class="listrow"><span>Asistencia mínima</span><b>${x.minAttend}%</b></div><p class="notice">Para obtener la constancia: 100% de avance, nota y asistencia mínimas.</p><div style="margin-top:15px">${btn('Cerrar','closeModal()','alt')}</div>`)}
+function showTicket(id){let t=db.tickets.find(x=>x.id===id);let authTicket=String(t.category).startsWith('Validación de identidad - ');showModal(`<h2>Ticket #ED-${String(id).padStart(4,'0')}</h2><p class="sub">${escapeHTML(t.category)} · ${escapeHTML(t.date)}</p><p>${escapeHTML(t.description)}</p>${t.evidence?`<div class="listrow"><span>Archivo adjunto</span><b>${escapeHTML(t.evidence)}</b></div>`:''}<div class="listrow"><span>Prioridad</span>${tag(t.priority)}</div><div class="listrow"><span>Estado</span>${tag(t.status)}</div><div class="listrow"><span>Responsable</span><b>${escapeHTML(u(t.assigned)?.name||'Por asignar')}</b></div><p><b>Seguimiento:</b> ${escapeHTML(t.solution||'Aún sin respuesta')}</p>${t.time?`<p class="sub">Registrado a las ${escapeHTML(t.time)} · Última actualización: ${escapeHTML(t.updatedAt||'Sin cambios')}</p>`:''}${session&&(session.role==='Soporte técnico'||session.role==='Administrador')&&t.status!=='Resuelto'?btn('Marcar como resuelto',`resolveIdentityTicket(${id})`):''}${btn('Cerrar','closeModal()','alt')}`)}
+function resolveIdentityTicket(id){let t=db.tickets.find(x=>x.id===id);if(!t)return;if(!confirm('¿Confirmas que la validación fue revisada? Al marcarla como resuelta, se restablecerá el acceso.'))return;t.status='Resuelto';t.assigned=session.id;t.solution='Validación revisada por '+session.name+' ('+session.role+'). Acceso restablecido.';log('Solicitud de identidad #ED-'+String(id).padStart(4,'0')+' marcada como resuelta');pushNotif(t.userId,'Tu solicitud de validación #ED-'+String(id).padStart(4,'0')+' fue marcada como resuelta. Vuelve a la pantalla de acceso para continuar.');save();closeModal();render();notify('Solicitud resuelta. El usuario puede continuar con el desbloqueo simulado.')}
+function showCert(id){let e=db.enroll.find(x=>x.id===id),x=c(e.courseId),person=u(e.userId);let ok=e.progress===100&&e.score>=x.minScore&&e.attendance>=x.minAttend;if(!ok)return notify('No cumple los criterios de emisión');showModal(`<div class="cert"><div style="font-size:40px;color:#27654b">✦</div><div class="eyebrow">EduPe · Desarrollo docente</div><h2>CONSTANCIA DE CAPACITACIÓN</h2><p>Se reconoce a</p><div class="name">${escapeHTML(person.name)}</div><p>por haber aprobado satisfactoriamente la capacitación</p><h3>${escapeHTML(x.title)}</h3><p>${x.hours} horas académicas · Calificación ${e.score}/20</p><p class="sub">Código de verificación: EDP-${String(e.id).padStart(5,'0')}</p><p class="sub">Documento de muestra · Sin validez oficial</p></div><div style="margin-top:15px;display:flex;gap:10px">${btn('Imprimir / guardar PDF','window.print()')}${btn('Cerrar','closeModal()','alt')}</div>`)}
+function showModal(html){modal=document.createElement('div');modal.className='modalback';modal.innerHTML=`<div class="modal"><div style="text-align:right"><button class="btn ghost small" onclick="closeModal()">✕ Cerrar</button></div>${html}</div>`;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.body.append(modal)}function closeModal(){modal?.remove();modal=null}
+function field(label,name,type='text',value='',extra=''){return `<label class="field">${label}<input name="${name}" type="${type}" value="${escapeHTML(value)}" ${extra}></label>`}
+function selectField(label,name,options,value){return `<label class="field">${label}<select name="${name}">${options.map(v=>`<option ${v==value?'selected':''}>${escapeHTML(v)}</option>`).join('')}</select></label>`}
+function openModal(type,id){let x;if(type==='course'){x=c(id)||{};showModal(`<h2>${id?'Editar':'Nueva'} capacitación</h2><p class="sub">Define una oferta académica con criterios de aprobación claros.</p><form onsubmit="submitForm(event,'course',${id||0})"><div class="formgrid">${field('Título','title','text',x.title||'','required')}${selectField('Área','area',['Innovación','Pedagogía','Tecnología','Metodología'],x.area)}${field('Sede','site','text',x.site||'Lima Centro','required')}${field('Periodo','period','text',x.period||'2026-II','required')}${field('Horas','hours','number',x.hours||30,'min="1" required')}${field('Capacidad','capacity','number',x.capacity||30,'min="1" required')}${selectField('Estado','state',['Borrador','Activa','Finalizada'],x.state)}${selectField('Capacitador','trainer',db.users.filter(v=>v.role==='Capacitador'&&v.active).map(v=>`${v.id} · ${v.name}`),x.trainer?`${x.trainer} · ${u(x.trainer)?.name}`:'')}${field('Nota mínima (0-20)','minScore','number',x.minScore||14,'min="0" max="20" required')}${field('Asistencia mínima (%)','minAttend','number',x.minAttend||80,'min="0" max="100" required')}</div><button class="btn">Guardar capacitación</button></form>`)}
+else if(type==='user'){x=u(id)||{};showModal(`<h2>${id?'Editar':'Agregar'} usuario</h2><form onsubmit="submitForm(event,'user',${id||0})"><div class="formgrid">${field('Nombre completo','name','text',x.name||'','required')}${field('Correo institucional','email','email',x.email||'','required')}${selectField('Rol','role',roles,x.role)}${field('Sede','site','text',x.site||'Lima Centro','required')}${selectField('Clasificación','type',['Nuevo','Reingresante','Antiguo'],x.type)}</div><button class="btn">Guardar usuario</button></form>`)}
+else if(type==='grade'){x=db.enroll.find(e=>e.id===id);showModal(`<h2>Registrar seguimiento</h2><p class="sub">${escapeHTML(u(x.userId)?.name)} · ${escapeHTML(c(x.courseId)?.title)}</p><form onsubmit="submitForm(event,'grade',${id})"><div class="formgrid">${field('Avance (%)','progress','number',x.progress,'min="0" max="100" required')}${field('Asistencia (%)','attendance','number',x.attendance,'min="0" max="100" required')}${field('Nota (0-20)','score','number',x.score??'','min="0" max="20" step="0.1"')}</div><button class="btn">Guardar seguimiento</button></form>`)}
+else if(type==='ticket'){showModal(`<h2>Reportar una incidencia</h2><p class="sub">Describe lo ocurrido para facilitar el diagnóstico.</p><form onsubmit="submitForm(event,'ticket',0)"><div class="formgrid">${selectField('Tipo de problema','category',['Inicio de sesión','Inscripciones','Asistencia','Certificados','Lentitud del sistema','Otros'],null)}${selectField('Prioridad','priority',['Baja','Media','Alta'],null)}<label class="field span2">Descripción<textarea name="description" rows="5" required minlength="10" maxlength="1000" placeholder="¿Qué ocurrió? ¿En qué módulo? ¿Qué esperabas que sucediera?"></textarea></label><label class="field span2">Captura de pantalla (opcional)<input type="file" name="evidence" accept="image/png,image/jpeg,image/webp"></label></div><button class="btn">Enviar reporte</button></form>`)}
+else if(type==='resolve'){x=db.tickets.find(t=>t.id===id);showModal(`<h2>Gestionar ticket #ED-${String(id).padStart(4,'0')}</h2><p>${escapeHTML(x.description)}</p><form onsubmit="submitForm(event,'resolve',${id})"><div class="formgrid">${selectField('Estado','status',['Pendiente','En revisión','En proceso','Resuelto','Cerrado'],x.status)}<label class="field span2">Diagnóstico y solución<textarea name="solution" rows="4" maxlength="1000" placeholder="Acciones realizadas...">${escapeHTML(x.solution)}</textarea></label></div><button class="btn">Actualizar ticket</button></form>`)}
+else if(type==='maintenance'){showModal(`<h2>Registrar mantenimiento</h2><form onsubmit="submitForm(event,'maintenance',0)"><div class="formgrid">${field('Actividad','type','text','','required')}${field('Fecha','date','date',date(),'required')}${selectField('Estado','status',['Planificado','En proceso','Completado'],null)}<label class="field span2">Observaciones<textarea name="notes" rows="3"></textarea></label></div><button class="btn">Guardar mantenimiento</button></form>`)}
+else if(type==='permissions'){showModal(`<h2>Acceso por roles</h2><p class="sub">Consulta las funciones disponibles para cada perfil.</p>${roles.map(r=>`<div class="listrow" style="display:block"><b>${r}</b><p class="sub">${allowed[r].map(id=>sections.find(s=>s[0]===id)?.[2]).join(' · ')}</p></div>`).join('')}<p class="notice">Cada perfil dispone de funciones específicas según sus responsabilidades.</p>`)} }
+function submitForm(ev,type,id){ev.preventDefault();let d=Object.fromEntries(new FormData(ev.target));if(type==='course'){if(+d.hours<1||+d.capacity<1||+d.minScore<0||+d.minScore>20||+d.minAttend<0||+d.minAttend>100)return notify('Revisa horas, cupos, nota mínima (0–20) y asistencia mínima (0–100%).');let x=id?c(id):{id:idFor(db.courses),icon:'✦'};Object.assign(x,{title:d.title.trim(),area:d.area,site:d.site.trim(),period:d.period.trim(),hours:+d.hours,capacity:+d.capacity,state:d.state,trainer:parseInt(d.trainer)||null,minScore:+d.minScore,minAttend:+d.minAttend});if(!id)db.courses.push(x);log('Capacitación guardada: '+x.title)}else if(type==='user'){if(db.users.some(v=>v.email.toLowerCase()===d.email.trim().toLowerCase()&&v.id!==id))return notify('Ya existe ese correo');let x=id?u(id):{id:idFor(db.users),active:true};Object.assign(x,{name:d.name.trim(),email:d.email.trim(),role:d.role,site:d.site.trim(),type:d.type});if(!id)db.users.push(x);if(id===session.id)session=x;log('Usuario guardado: '+x.name)}else if(type==='grade'){let x=db.enroll.find(v=>v.id===id);if(+d.progress<0||+d.progress>100||+d.attendance<0||+d.attendance>100||(d.score!==''&&(+d.score<0||+d.score>20)))return notify('Los valores deben estar dentro de sus rangos: avance/asistencia 0–100 y nota 0–20.');Object.assign(x,{progress:+d.progress,attendance:+d.attendance,score:d.score===''?null:+d.score});log('Seguimiento actualizado para '+u(x.userId).name+' (Nota: '+(x.score??'Pendiente')+', Asistencia: '+x.attendance+'%)');let crs=c(x.courseId);if(x.progress===100&&x.score>=crs.minScore&&x.attendance>=crs.minAttend){pushNotif(x.userId,'¡Felicidades! Ya puedes descargar tu constancia de: '+crs.title)}else{pushNotif(x.userId,'Se actualizó tu avance/nota en: '+crs.title)}}else if(type==='ticket'){let file=ev.target.querySelector('input[name="evidence"]')?.files?.[0];if(file&&(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024))return notify('Adjunta una imagen PNG, JPG o WEBP de máximo 5 MB');let ticket={id:idFor(db.tickets),userId:session.id,category:d.category,priority:d.priority,description:d.description.trim(),status:'Pendiente',assigned:null,solution:'',date:date(),time:new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),evidence:file?file.name:''};db.tickets.unshift(ticket);log('Incidencia #ED-'+String(ticket.id).padStart(4,'0')+' registrada por '+session.name);db.users.filter(v=>v.role==='Soporte técnico'&&v.active).forEach(v=>pushNotif(v.id,'Nueva incidencia #ED-'+String(ticket.id).padStart(4,'0')+': '+ticket.category))}else if(type==='resolve'){let x=db.tickets.find(v=>v.id===id);if(d.status==='Resuelto'&&!String(d.solution||'').trim())return notify('Registra el diagnóstico o la solución antes de marcar como resuelto.');x.status=d.status;x.solution=d.solution.trim();x.assigned=session.id;x.updatedAt=new Date().toLocaleString('es-PE');log('Ticket #'+id+' actualizado a '+x.status);pushNotif(x.userId,'Tu ticket #ED-'+String(id).padStart(4,'0')+' cambió a estado: '+x.status)}else if(type==='maintenance'){db.maintenance.unshift({date:d.date,type:d.type,notes:d.notes,status:d.status});log('Mantenimiento registrado: '+d.type)}save();closeModal();render();notify('Cambios guardados correctamente')}
+function download(name,text,mime){let a=document.createElement('a'),blob=new Blob([text],{type:mime});a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function backup(){download('edupe_respaldo_demo.json',JSON.stringify(db,null,2),'application/json');log('Respaldo manual exportado');notify('Respaldo descargado')}
+
+function restoreBackup(input){const file=input.files?.[0];if(!file)return;if(file.size>5*1024*1024){notify('El respaldo supera el límite de 5 MB.');input.value='';return}const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const required=['users','courses','enroll','tickets','logs','maintenance','notifications'];if(!parsed||required.some(k=>!Array.isArray(parsed[k])))throw new Error('Formato no válido');if(!confirm('Esto reemplazará los datos actuales de esta demostración. ¿Deseas continuar?'))return;db={...structuredClone(defaults),...parsed};save();log('Respaldo restaurado desde archivo JSON');render();notify('Respaldo restaurado correctamente')}catch(e){notify('No se pudo restaurar: el archivo no tiene el formato esperado.')}finally{input.value=''}};reader.onerror=()=>notify('No se pudo leer el archivo seleccionado.');reader.readAsText(file)}
+function exportCSV(){let lines=[['Docente','Correo','Curso','Sede','Periodo','Avance','Asistencia','Nota','Aprobado']];db.enroll.forEach(e=>{let x=c(e.courseId),p=u(e.userId);lines.push([p?.name,p?.email,x?.title,x?.site,x?.period,e.progress,e.attendance,e.score??'',e.progress===100&&e.score>=x.minScore&&e.attendance>=x.minAttend?'Sí':'No'])});download('edupe_reporte.csv','\ufeff'+lines.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8');notify('Reporte CSV exportado')}
+
+/* EduPe 3: guided experience and complete academic workflow */
+const extraSections=[['needs','◎','Diagnóstico de necesidades'],['plans','◇','Planes y aprobación'],['schedule','▦','Programación'],['sessions','◉','Ejecución de sesiones'],['journey','↗','Ruta del proceso']];
+sections.splice(1,0,...extraSections);
+for(const r of ['Administrador','Coordinador académico'])allowed[r].push('needs','plans','schedule','sessions','journey');
+allowed['Capacitador'].push('schedule','sessions','journey');
+allowed['Administrador'].push('support');allowed.Docente.push('schedule','journey');allowed['Soporte técnico'].push('journey');
+const flowSeed={needs:[{id:1,title:'Mejorar el uso de herramientas digitales',source:'Encuesta docente',area:'Tecnología',priority:'Alta',status:'Detectada',notes:'Se requiere reforzar herramientas de evaluación y trabajo colaborativo.'},{id:2,title:'Evaluación basada en competencias',source:'Evaluación académica',area:'Pedagogía',priority:'Media',status:'En análisis',notes:'Actualizar estrategias de evaluación.'}],plans:[{id:1,title:'Plan de formación docente 2026-II',goal:'Fortalecer competencias digitales y metodológicas',budget:'S/ 4,500',status:'Pendiente de aprobación',reason:'',needs:'1,2'}],schedule:[{id:1,courseId:1,date:'2026-11-12',time:'18:00',mode:'Virtual',room:'Sala virtual A',status:'Programada'},{id:2,courseId:2,date:'2026-11-16',time:'16:00',mode:'Presencial',room:'Aula 204',status:'Programada'}],sessions:[{id:1,courseId:1,date:'2026-11-05',topic:'Introducción y herramientas',status:'Completada',notes:'Se realizó la sesión introductoria.'}]};
+for(const k of Object.keys(flowSeed))if(!Array.isArray(db[k]))db[k]=structuredClone(flowSeed[k]);
+function xform(title,fields,fn){showModal(`<h2>${title}</h2><form id="xform" class="xform">${fields}<button class="btn" type="submit">Guardar cambios →</button></form>`);$('#xform').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target).entries());fn(v);closeModal();render();notify('Cambios guardados correctamente')}}
+function xf(name,label,placeholder='',kind='text'){return `<label class="field"><span>${label}</span><input required name="${name}" type="${kind}" placeholder="${placeholder}"></label>`}
+function xs(name,label,options){return `<label class="field"><span>${label}</span><select name="${name}">${options.map(x=>`<option>${x}</option>`).join('')}</select></label>`}
+function stepHead(kicker,title,description,number,action){return `<div class="stagehero cleanhero"><div class="stageemblem">✦</div><div><div class="eyebrow">${kicker.replace(/Etapas? \d+(?: y \d+)? de 9 · /,'').replace(/Etapas? \d+(?: y \d+)? de 10 · /,'')}</div><h1>${title}</h1><p>${description}</p></div></div><div class="stageaction">${action||''}</div>`}
+function needs(){return stepHead('Diagnóstico · Comprender','Diagnóstico de necesidades','Antes de crear un curso, detecta qué necesitan aprender los docentes.',1,btn('+ Registrar necesidad',"newNeed()"))+`<div class="helpernote">💡 <b>¿Qué hago aquí?</b> Registra una necesidad encontrada en encuestas, evaluaciones o solicitudes. Luego el coordinador la usa para elaborar un plan de capacitación.</div><div class="three">${db.needs.map(n=>`<div class="card"><div class="cardtop"><span class="pill">${escapeHTML(n.area)}</span>${tag(n.priority)}</div><h3>${escapeHTML(n.title)}</h3><p class="sub">Origen: ${escapeHTML(n.source)}</p><p>${escapeHTML(n.notes)}</p><div class="listrow"><span>Seguimiento</span>${tag(n.status)}</div></div>`).join('')}</div>`}
+function newNeed(){xform('Registrar una necesidad',xf('title','¿Qué necesita aprender el docente?','Ej. Evaluación con herramientas digitales')+xs('source','¿Cómo se identificó?',['Encuesta docente','Evaluación académica','Solicitud docente','Observación de clases'])+xs('area','Área',['Tecnología','Pedagogía','Innovación','Metodología'])+xs('priority','Prioridad',['Media','Alta','Baja'])+xf('notes','Descripción','Describe la necesidad'),v=>{db.needs.unshift({id:idFor(db.needs),...v,status:'Detectada'});log('Necesidad registrada: '+v.title)})}
+function plans(){return stepHead('Planificación · Planificar y aprobar','Planes de capacitación','Primero crea el plan; después se revisa y aprueba.', '2–3',btn('+ Elaborar plan',"newPlan()"))+`<div class="helpernote">💡 <b>¿Qué hago aquí?</b> Crea un plan con objetivo y presupuesto. Luego, coordinación lo aprueba o solicita cambios.</div><div class="two">${db.plans.map(p=>`<div class="card"><div class="cardtop">${tag(p.status)}<span class="sub">Plan #${p.id}</span></div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.goal)}</p><div class="listrow"><span>Presupuesto estimado</span><b>${escapeHTML(p.budget)}</b></div>${p.reason?`<div class="notice">Observación: ${escapeHTML(p.reason)}</div>`:''}<div class="quick" style="margin-top:16px">${session.role==='Coordinador académico'||session.role==='Administrador'?btn('✓ Aprobar',`approvePlan(${p.id},true)`,'small'):''}${session.role==='Coordinador académico'||session.role==='Administrador'?btn('Solicitar corrección',`approvePlan(${p.id},false)`,'small alt'):''}</div></div>`).join('')}</div>`}
+function newPlan(){xform('Nuevo plan de capacitación',xf('title','Nombre del plan','Plan de formación 2027-I')+xf('goal','Objetivo del plan','Qué se busca mejorar')+xf('budget','Presupuesto estimado','S/ 2,000'),v=>{db.plans.unshift({id:idFor(db.plans),...v,status:'Pendiente de aprobación',reason:''});log('Plan creado: '+v.title)})}
+function approvePlan(id,ok){let p=db.plans.find(x=>x.id===id);p.status=ok?'Aprobado':'Requiere corrección';p.reason=ok?'':prompt('¿Qué debe corregirse? (sin información sensible)')||'Revisar objetivos y presupuesto';log('Plan '+p.title+': '+p.status);render();notify(ok?'Plan aprobado':'Plan devuelto para corrección')}
+function schedule(){let can=session.role==='Administrador'||session.role==='Coordinador académico';return stepHead('Agenda · Organizar','Programación académica','Fechas, modalidad, aula y próximos encuentros de capacitación.',4,can?btn('+ Programar sesión',"newSchedule()"):'')+`<div class="helpernote">📅 <b>¿Qué hago aquí?</b> Consulta cuándo y dónde se realizará cada capacitación. Los responsables pueden agregar fechas y definir si la sesión es presencial o virtual.</div><div class="two">${db.schedule.map(s=>`<div class="card sessioncard"><div class="datechip"><b>${escapeHTML(s.date.slice(8))}</b><span>${escapeHTML(s.date.slice(0,7))}</span></div><div><span class="pill">${escapeHTML(s.mode)}</span><h3>${escapeHTML(c(s.courseId)?.title||'Capacitación')}</h3><p class="sub">🕒 ${escapeHTML(s.time)} · 📍 ${escapeHTML(s.room)}</p>${tag(s.status)}</div></div>`).join('')}</div>`}
+function newSchedule(){xform('Programar capacitación',`<label class="field">Capacitación<select name="courseId">${db.courses.map(c=>`<option value="${c.id}">${escapeHTML(c.title)}</option>`).join('')}</select></label>`+xf('date','Fecha','','date')+xf('time','Hora','','time')+xs('mode','Modalidad',['Virtual','Presencial','Híbrida'])+xf('room','Aula o enlace de referencia','Aula 204 / Sala virtual'),v=>{db.schedule.unshift({id:idFor(db.schedule),...v,courseId:+v.courseId,status:'Programada'});log('Sesión programada')})}
+function sessions(){return stepHead('Desarrollo · Inscribir y ejecutar','Sesiones de aprendizaje','La inscripción ocurre antes de ejecutar y registrar cada sesión.', '5–6',btn('+ Registrar sesión',"newSession()"))+`<div class="helpernote">🎓 <b>¿Qué hago aquí?</b> Registra qué se enseñó y cuándo. Después, usa <b>Asistencia y notas</b> para evaluar a los participantes.</div><div class="card">${table(['Capacitación','Tema','Fecha','Estado','Asistencia'],db.sessions.map(s=>[escapeHTML(c(s.courseId)?.title||''),escapeHTML(s.topic),escapeHTML(s.date),tag(s.status),btn('Pasar lista',`takeSessionAttendance(${s.id})`,'small alt')]))}</div><div class="quick" style="margin-top:18px">${btn('Ir a asistencia y notas →',"nav('attendance')",'alt')}</div>`}
+function takeSessionAttendance(sid){let s=db.sessions.find(x=>x.id===sid);let enrolled=db.enroll.filter(e=>e.courseId===s.courseId);if(!enrolled.length)return notify('No hay docentes inscritos en esta capacitación');showModal(`<h2>Lista de asistencia · ${escapeHTML(s.topic)}</h2><p class="sub">${escapeHTML(c(s.courseId)?.title||'')} · Fecha: ${escapeHTML(s.date)}</p><form onsubmit="saveSessionAttendance(event,${sid})">${enrolled.map(e=>`<div class="listrow"><span><b>${escapeHTML(u(e.userId)?.name)}</b><div class="sub">Asistencia acumulada actual: ${e.attendance}%</div></span><label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" name="att_${e.id}" checked> Presente</label></div>`).join('')}<div style="margin-top:16px">${btn('Guardar asistencia de sesión')}</div></form>`)}
+function saveSessionAttendance(ev,sid){ev.preventDefault();let s=db.sessions.find(x=>x.id===sid),fd=new FormData(ev.target);let enrolled=db.enroll.filter(e=>e.courseId===s.courseId);enrolled.forEach(e=>{let present=fd.has('att_'+e.id);e.attendance=present?Math.min(100,e.attendance+10):Math.max(0,e.attendance-15);pushNotif(e.userId,`Asistencia registrada (${present?'Presente':'Falta'}) en sesión: ${s.topic}`)});log('Asistencia por sesión registrada para: '+s.topic);save();closeModal();render();notify('Asistencia de sesión actualizada')}
+function newSession(){xform('Registrar sesión realizada',`<label class="field">Capacitación<select name="courseId">${db.courses.map(c=>`<option value="${c.id}">${escapeHTML(c.title)}</option>`).join('')}</select></label>`+xf('topic','Tema de la sesión','Introducción a...')+xf('date','Fecha','','date')+xf('notes','Resumen de lo realizado','Actividades y resultados'),v=>{db.sessions.unshift({id:idFor(db.sessions),...v,courseId:+v.courseId,status:'Completada'});log('Sesión registrada: '+v.topic)})}
+const journeySteps=[['1','Identificar necesidades','Encuestas, evaluaciones y solicitudes','needs'],['2','Elaborar plan','Objetivos, contenidos y presupuesto','plans'],['3','Aprobar o corregir','Revisión de la coordinación académica','plans'],['4','Programar capacitación','Fechas, horarios y modalidad','schedule'],['5','Registrar e inscribir','Docentes, áreas, cursos y cupos','catalog'],['6','Ejecutar capacitación','Sesiones presenciales o virtuales','sessions'],['7','Evaluar y registrar asistencia','Notas, participación y cumplimiento','attendance'],['8','Verificar aprobación','Si no cumple, programar refuerzo','learning'],['9','Emitir constancia','Solo cuando cumple los requisitos','certs'],['10','Generar reportes','Indicadores y resultados por sede','reports']];
+function journey(){return stepHead('Guía del proceso · 10 etapas','Así funciona EduPe','El recorrido completo de una capacitación, desde detectar una necesidad hasta medir resultados.',0,'')+`<div class="helpernote">🧭 <b>¿Primera vez aquí?</b> Elige una etapa para saber qué se hace, quién la realiza y dónde continuar. Las diez etapas se organizan en módulos. Cada tarjeta te lleva a la acción correspondiente.</div><div class="journeygrid">${journeySteps.map(([num,title,desc,id])=>`<button class="journeyitem" onclick="nav('${id}')"><span class="journeynum">${num}</span><span><b>${title}</b><small>${desc}</small></span><span class="go">↗</span></button>`).join('')}</div><div class="two" style="margin-top:18px"><div class="card"><h3>↩ Si el plan no se aprueba</h3><p>El responsable corrige objetivos o presupuesto y lo vuelve a enviar a revisión.</p></div><div class="card"><h3>↩ Si el docente no aprueba</h3><p>Se registra un refuerzo y se revisa nuevamente su aprendizaje antes de emitir la constancia.</p></div></div>`}
+Object.assign(views,{needs,plans,schedule,sessions,journey});
+const originalDashboard=views.dashboard;
+views.dashboard=function(){let doc=session.role==='Docente',tech=session.role==='Soporte técnico',role=session.role;let primary=tech?['support','Gestionar incidencias']:doc?['catalog','Explorar capacitaciones']:role==='Capacitador'?['sessions','Registrar sesión']:['needs','Registrar necesidades'];return `<div class="welcome"><div class="welcomekicker">✦ TU GUÍA PERSONAL</div><h2>Bienvenido, ${escapeHTML(session.name.split(' ')[0])}. ¿Qué quieres hacer hoy?</h2><p>${doc?'Empieza por descubrir una capacitación y sigue tu progreso.':tech?'Revisa los reportes de fallas y ayuda a mantener la plataforma.':role==='Capacitador'?'Organiza tus sesiones, registra asistencia y acompaña a los docentes.':'Empieza detectando una necesidad, crea un plan y acompaña todo el proceso.'}</p><div class="quick">${btn('Empezar: '+primary[1]+' →',`nav('${primary[0]}')`)}${btn('Ver cómo funciona',"nav('journey')",'alt')}</div></div>`+originalDashboard()+`<div class="heading"><div><h2>Tu ruta, sin perderte</h2><p>Un proceso claro con pasos y decisiones.</p></div>${btn('Abrir ruta completa',"nav('journey')",'alt')}</div><div class="miniroute">${journeySteps.slice(0,5).map(([n,t,d,id])=>`<button onclick="nav('${id}')"><b>${n}</b><span>${t}</span></button>`).join('')}</div>`};
+const oldLogin=renderLogin;
+renderLogin=function(){oldLogin();};
+
+// ===== Módulos ampliados de EduPe =====
+for (const [k,v] of Object.entries({events:[],materials:[],surveys:[],plans:[{id:1,title:'Plan de formación docente 2026-II',area:'Innovación pedagógica',budget:2800,owner:4,status:'Pendiente',notes:'Capacitación en herramientas digitales y evaluación por competencias.',date:'2026-12-10'}]})) if(!Array.isArray(db[k])) db[k]=v;
+const added=[['calendar','▦','Calendario académico'],['materials','▧','Biblioteca de materiales'],['satisfaction','☆','Satisfacción'],['plans','◇','Planes y presupuestos']];
+for(const x of added)if(!sections.some(y=>y[0]===x[0]))sections.push(x);
+const perms={'Administrador':['calendar','materials','satisfaction','plans'],'Docente':['calendar','materials','satisfaction'],'Capacitador':['calendar','materials','satisfaction'],'Coordinador académico':['calendar','materials','satisfaction','plans'],'Soporte técnico':['calendar']};
+for(const r of roles){for(const id of (perms[r]||[]))if(!allowed[r].includes(id))allowed[r].push(id)}
+navGroups.push(['Herramientas',['calendar','materials','satisfaction','plans']]);
+function calendarView(){let a=(db.sessions||[]).map(x=>({date:x.date,title:x.topic,kind:'Sesión',detail:c(x.courseId)?.title||'Capacitación'})).concat(db.events.map(x=>x));a=a.filter(x=>x.date).sort((x,y)=>x.date.localeCompare(y.date));return section('Calendario académico','Consulta sesiones, fechas clave y actividades de formación.',['Administrador','Coordinador académico','Capacitador'].includes(session.role)?btn('+ Agregar evento',"featureModal('event')"):'')+`<div class="grid">${stat('▦','Eventos',a.length)}${stat('▤','Sesiones',a.filter(x=>x.kind==='Sesión').length)}${stat('✦','Eventos institucionales',db.events.length)}${stat('◷','Próximos 7 días',a.filter(x=>{let d=(new Date(x.date+'T00:00:00')-new Date())/86400000;return d>=0&&d<=7}).length)}</div><div class="card" style="margin-top:16px"><h3>Agenda cronológica</h3>${table(['Fecha','Actividad','Tipo','Detalle'],a.map(x=>[escapeHTML(x.date),escapeHTML(x.title||''),tag(x.kind||'Evento'),escapeHTML(x.detail||'')]))}</div>`}
+function materialsView(){let a=db.materials.filter(x=>['Administrador','Coordinador académico'].includes(session.role)||x.courseId==null||db.enroll.some(e=>e.courseId===x.courseId&&e.userId===session.id)||c(x.courseId)?.trainer===session.id);return section('Biblioteca de materiales','Recursos de apoyo asociados a las capacitaciones.',['Administrador','Capacitador','Coordinador académico'].includes(session.role)?btn('+ Publicar material',"featureModal('material')"):'')+`<div class="notice">Aquí se organizan los recursos asociados a cada capacitación. La publicación de archivos estará disponible en una próxima versión.</div><div class="card" style="margin-top:16px">${table(['Recurso','Capacitación','Tipo','Publicado por','Fecha','Descripción'],a.map(x=>[escapeHTML(x.title),escapeHTML(c(x.courseId)?.title||'General'),tag(x.type),escapeHTML(u(x.owner)?.name||'—'),escapeHTML(x.date),escapeHTML(x.description||'')]))}</div>`}
+function satisfactionView(){let admin=['Administrador','Coordinador académico'].includes(session.role),a=db.surveys.filter(x=>admin||x.userId===session.id);return section('Evaluación de satisfacción','Recoge opiniones para mejorar las próximas capacitaciones.',admin?'':btn('+ Evaluar capacitación',"featureModal('survey')"))+`<div class="grid">${stat('☆','Respuestas',db.surveys.length)}${stat('✦','Promedio general',db.surveys.length?(db.surveys.reduce((s,x)=>s+x.rating,0)/db.surveys.length).toFixed(1)+'/5':'—')}${stat('▤','Cursos evaluados',new Set(db.surveys.map(x=>x.courseId)).size)}${stat('◷','Mis respuestas',db.surveys.filter(x=>x.userId===session.id).length)}</div><div class="card" style="margin-top:16px"><h3>${admin?'Resultados de satisfacción':'Mis evaluaciones'}</h3>${table(['Docente','Capacitación','Puntuación','Comentario','Fecha'],a.map(x=>[escapeHTML(u(x.userId)?.name||''),escapeHTML(c(x.courseId)?.title||''),tag(x.rating+' / 5'),escapeHTML(x.comment||'—'),escapeHTML(x.date)]))}</div>`}
+function plansView(){let a=db.plans,can=['Administrador','Coordinador académico'].includes(session.role);return section('Planes y presupuestos','Formula, presenta y revisa propuestas de capacitación.',can?btn('+ Nuevo plan',"featureModal('plan')"):'')+`<div class="grid">${stat('◇','Planes',a.length)}${stat('◷','Pendientes',a.filter(x=>x.status==='Pendiente').length)}${stat('✓','Aprobados',a.filter(x=>x.status==='Aprobado').length)}${stat('＄','Presupuesto solicitado','S/ '+a.reduce((s,x)=>s+(+x.budget||0),0).toLocaleString('es-PE'))}</div><div class="card" style="margin-top:16px">${table(['Plan','Área','Presupuesto','Responsable','Estado','Acción'],a.map(x=>[escapeHTML(x.title),escapeHTML(x.area),'S/ '+Number(x.budget).toLocaleString('es-PE'),escapeHTML(u(x.owner)?.name||'—'),tag(x.status),can?btn('Revisar',`featureModal('reviewPlan',${x.id})`,'small alt'):'En seguimiento']))}</div>`}
+
+Object.assign(views,{calendar:calendarView,materials:materialsView,satisfaction:satisfactionView,plans:plansView});
+const supportBaseView=views.support;
+views.support=function(){let html=supportBaseView();let open=db.tickets.filter(t=>!['Resuelto','Cerrado'].includes(t.status));let overdue=open.filter(t=>Math.floor((Date.now()-new Date((t.date||date())+'T00:00:00').getTime())/86400000)>=2).length;let panel=`<div class="grid" style="margin:16px 0">${stat('⌛','Incidencias abiertas +48 h',overdue)}${stat('↻','Tickets con historial',db.tickets.filter(t=>t.history?.length).length)}${stat('♙','Técnicos activos',db.users.filter(u=>u.role==='Soporte técnico'&&u.active).length)}${stat('✓','Soluciones documentadas',db.tickets.filter(t=>t.status==='Resuelto'&&String(t.solution||'').trim()).length)}</div>`;return html.replace('<div class="notice" style="margin:16px 0">Acceso limitado:',panel+'<div class="notice" style="margin:16px 0">Acceso limitado:')};
+
+function featureModal(type,id){let x=id?db.plans.find(p=>p.id===id):{},h='';if(type==='event')h=`<h2>Agregar evento académico</h2><form onsubmit="saveFeature(event,'event')"><div class="formgrid"><label class="field">Nombre<input name="title" required maxlength="100"></label><label class="field">Fecha<input name="date" type="date" required></label><label class="field">Tipo<select name="kind"><option>Evento</option><option>Evaluación</option><option>Entrega</option><option>Reunión</option></select></label><label class="field span2">Detalle<input name="detail" maxlength="180"></label></div><button class="btn">Guardar evento</button></form>`;if(type==='material')h=`<h2>Publicar material</h2><form onsubmit="saveFeature(event,'material')"><div class="formgrid"><label class="field">Nombre del recurso<input name="title" required maxlength="100"></label><label class="field">Capacitación<select name="courseId"><option value="">General</option>${db.courses.map(z=>`<option value="${z.id}">${escapeHTML(z.title)}</option>`).join('')}</select></label><label class="field">Tipo<select name="type"><option>PDF</option><option>Documento</option><option>Presentación</option><option>Enlace</option></select></label><label class="field span2">Descripción<input name="description" maxlength="220"></label></div><button class="btn">Publicar recurso</button></form>`;if(type==='survey')h=`<h2>Evaluar capacitación</h2><form onsubmit="saveFeature(event,'survey')"><div class="formgrid"><label class="field">Capacitación<select name="courseId" required>${db.courses.filter(z=>db.enroll.some(e=>e.courseId===z.id&&e.userId===session.id)).map(z=>`<option value="${z.id}">${escapeHTML(z.title)}</option>`).join('')}</select></label><label class="field">Satisfacción<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label class="field span2">Comentario<textarea name="comment" maxlength="400" rows="3"></textarea></label></div><button class="btn">Enviar evaluación</button></form>`;if(type==='plan')h=`<h2>Nuevo plan de capacitación</h2><form onsubmit="saveFeature(event,'plan')"><div class="formgrid"><label class="field">Nombre del plan<input name="title" required></label><label class="field">Área<input name="area" required></label><label class="field">Presupuesto (S/)<input name="budget" type="number" min="0" required></label><label class="field">Fecha propuesta<input name="date" type="date" required></label><label class="field span2">Justificación<textarea name="notes" required minlength="10"></textarea></label></div><button class="btn">Enviar a aprobación</button></form>`;if(type==='reviewPlan')h=`<h2>Revisar plan</h2><p>${escapeHTML(x.title||'')}</p><form onsubmit="saveFeature(event,'reviewPlan',${id})"><div class="formgrid"><label class="field">Decisión<select name="status"><option>Aprobado</option><option>Requiere ajustes</option><option>Rechazado</option></select></label><label class="field span2">Observaciones<textarea name="review" rows="3"></textarea></label></div><button class="btn">Guardar decisión</button></form>`;showModal(h)}
+function saveFeature(ev,type,id){ev.preventDefault();let d=Object.fromEntries(new FormData(ev.target));if(type==='event'){if(!d.title||!d.date)return notify('Completa nombre y fecha');db.events.unshift({id:idFor(db.events),...d});log('Evento académico creado: '+d.title)}if(type==='material'){db.materials.unshift({id:idFor(db.materials),...d,courseId:d.courseId?+d.courseId:null,owner:session.id,date:date()});log('Material publicado: '+d.title)}if(type==='survey'){if(!d.courseId)return notify('No tienes una capacitación disponible para evaluar');if(db.surveys.some(x=>x.userId===session.id&&x.courseId==d.courseId))return notify('Ya evaluaste esta capacitación');db.surveys.unshift({id:idFor(db.surveys),userId:session.id,courseId:+d.courseId,rating:+d.rating,comment:d.comment,date:date()});log('Evaluación de satisfacción registrada');db.users.filter(x=>['Administrador','Coordinador académico'].includes(x.role)).forEach(x=>pushNotif(x.id,'Nueva evaluación de satisfacción recibida'))}if(type==='plan'){if(+d.budget<0)return notify('El presupuesto no puede ser negativo');db.plans.unshift({id:idFor(db.plans),...d,budget:+d.budget,owner:session.id,status:'Pendiente'});log('Plan enviado a aprobación: '+d.title);db.users.filter(x=>x.role==='Coordinador académico'&&x.active).forEach(x=>pushNotif(x.id,'Nuevo plan pendiente de aprobación: '+d.title))}if(type==='reviewPlan'){let p=db.plans.find(x=>x.id===id);p.status=d.status;p.review=d.review;p.reviewer=session.id;p.reviewDate=date();log('Plan revisado: '+p.title+' · '+p.status);if(u(p.owner))pushNotif(p.owner,'Tu plan cambió a estado: '+p.status)}save();closeModal();render();notify('Información guardada correctamente')}
+// Añade historial de cambios de estado al ticket sin sustituir el flujo original.
+const submitFormOriginal=submitForm;submitForm=function(ev,type,id){let t=type==='resolve'?db.tickets.find(x=>x.id===id):null,old=t?.status;submitFormOriginal(ev,type,id);if(t&&t.status!==old){t.history=t.history||[];t.history.unshift({date:new Date().toLocaleString('es-PE'),by:session.name,from:old,to:t.status,solution:t.solution||''});save()}};
+
+render();
+</script><style>@media print{body *{visibility:hidden!important}.modalback,.modalback *{visibility:visible!important}.modalback{position:absolute!important;inset:0;background:white!important;padding:0!important}.modal{box-shadow:none!important;width:100%!important;max-height:none!important}.modal>div:first-child,.modal .btn{display:none!important}}</style>
+<style>
+/* EduPe UX refresh */
+:root{--bg:#f6f7f3;--green:#164b40;--lime:#c9ef8c}
+body{overflow-x:hidden}
+.sidebar{gap:12px;padding:23px 13px;scrollbar-width:thin}
+.navarea{display:grid;gap:7px}
+.navcluster{border-top:1px solid #ffffff17;padding-top:7px}
+.groupheading{width:100%;border:0;background:transparent;color:#a8c8bc;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;letter-spacing:1.3px;font-size:10px;font-weight:800;cursor:pointer}
+.groupheading:hover{color:#fff}
+.groupitems{display:grid;gap:2px;animation:softIn .22s ease both}
+.navbtn{min-height:39px;padding:9px 12px;transition:background .2s ease,transform .2s ease,color .2s ease}
+.navbtn:hover{transform:translateX(3px)}
+.navbtn.active{box-shadow:inset 3px 0 #4b8163}
+.navbtn .symbol{font-size:15px;flex:none}
+.sidefoot{padding:12px}
+.sidefoot p{font-size:11px}
+.content{max-width:1280px;padding:28px clamp(18px,3vw,42px) 65px}
+.stagehero{padding:22px 25px;gap:17px;animation:softIn .35s ease both}
+.stageindex{width:58px;height:58px;font-size:24px;white-space:nowrap;padding:5px}
+.stagehero h1{font-size:clamp(21px,2.4vw,28px)}
+.insight{padding:12px 16px;margin:10px 0 18px}
+.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;animation:softIn .28s ease both}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(17,50,44,.09)}
+.btn{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 16px #143e3020}
+.journeyitem{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.journeyitem:hover{transform:translateY(-3px);border-color:#7caf8c;background:#f6fbef}
+.topbar{padding:18px 30px}
+@keyframes softIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px){.app{grid-template-columns:224px minmax(0,1fr)}.content{padding:22px}.sidebar{padding:18px 10px}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.content{padding:16px}.stagehero{padding:18px}.stageindex{width:49px;height:49px;font-size:21px}.topbar{padding:15px}.mobilebar{scrollbar-width:thin}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+<style>
+/* Versión 5: interfaz equilibrada, sin animación decorativa global */
+.stagehero.cleanhero{background:#edf2ec;border:1px solid #e0e8de;border-radius:18px;padding:23px 26px;display:flex;gap:17px;animation:none!important;box-shadow:none}
+.stagehero.cleanhero .stageemblem{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:13px;background:#d5e9d2;color:#276048;font-size:22px}
+.stagehero.cleanhero h1{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.8px;margin:4px 0}
+.stagehero.cleanhero .eyebrow{font-size:10px;letter-spacing:1.3px}
+.stageindex{display:none}
+.helpernote{background:#f5f7f1;border:1px solid #e5ebdf;border-radius:12px;color:#52645a;font-size:12px;line-height:1.65;padding:12px 15px;margin:10px 0 19px}
+.helpernote b{color:#294b3a}
+.card,.stagehero,.welcome,.overviewcard,.courseintro{animation:none!important;transition:none!important}
+.card:hover{transform:none!important;box-shadow:var(--shadow)!important}
+.btn{transition:background-color .16s ease,box-shadow .16s ease!important}
+.btn:hover:not(:disabled){transform:none!important;box-shadow:0 3px 10px #123b361a!important}
+.navbtn{transition:background-color .14s ease,color .14s ease!important}
+.navbtn:hover{transform:none!important}
+.journeyitem{transition:background-color .16s ease,border-color .16s ease!important}
+.journeyitem:hover{transform:none!important;box-shadow:none!important}
+.groupitems{animation:menuReveal .18s ease-out both}
+.modalback{animation:overlayReveal .16s ease-out both}
+.modal{animation:dialogReveal .22s ease-out both}
+.toast{animation:toastReveal .22s ease-out both}
+@keyframes menuReveal{from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes overlayReveal{from{opacity:0}to{opacity:1}}
+@keyframes dialogReveal{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.courseoverview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.overviewcard{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #e2e9e0;border-radius:15px;padding:18px 19px;min-width:0}
+.overviewicon{display:grid;place-items:center;background:#e7f2e2;color:#265e48;border-radius:12px;width:43px;height:43px;flex:none;font-size:21px}
+.overviewcard b{display:block;font:800 26px Manrope;color:#1c4235;line-height:1.15}
+.overviewcard small{display:block;color:#6f7f74;font-size:11px;line-height:1.4;margin-top:4px}
+.courseintro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 19px;margin-bottom:14px;border:1px solid #dce9dd;background:linear-gradient(95deg,#eaf4e7,#f8faf5);border-radius:14px}
+.courseintro b{font-size:14px;color:#1e4435}.courseintro p{font-size:12px;color:#526b5b;line-height:1.6;margin:5px 0 0}.courseintroicon{font-size:28px;color:#6e967d}
+.heading{margin:13px 0 18px}.heading h2{font-size:25px}
+.journeyitem{box-shadow:none}
+@media(max-width:800px){.courseoverview{grid-template-columns:1fr 1fr}}
+@media(max-width:530px){.courseoverview{grid-template-columns:1fr}.overviewcard{padding:13px}.stagehero.cleanhero{padding:17px}.courseintroicon{display:none}}
+@media(prefers-reduced-motion:reduce){.groupitems,.modalback,.modal,.toast{animation:none!important}}
+</style>
+<script>
+/* EduPe · Asistente virtual, acceso y recuperación de cuenta.
+   UI conversacional local + autenticación Firebase cuando el proveedor esté habilitado. */
+(function(){
+  'use strict';
+  const assistantName = 'EduPe';
+  let phoneVerifier = null;
+  let phoneConfirmation = null;
+  let phoneFlow = 'login';
+  let pendingPhone = '';
+  let chatOpen = false;
+
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const addUserProfile = (authUser, extra={}) => {
+    const uid=String(authUser?.uid||'');
+    const email=String(authUser?.email||'').trim().toLowerCase();
+    const phone=String(authUser?.phoneNumber||extra.phone||'').trim();
+    let profile=(typeof db!=='undefined'&&db.users||[]).find(x=>uid&&x.firebaseUid===uid);
+    if(!profile){
+      profile={id:idFor(db.users),firebaseUid:uid,name:authUser?.displayName||extra.name||(email?email.split('@')[0]:'Docente'),email,phone,dni:'',role:'Docente',site:'Por asignar',type:'Nuevo',active:true};
+      db.users.push(profile);save();
+      log('Cuenta de docente vinculada.');
+    }else{
+      if(authUser?.displayName)profile.name=authUser.displayName;
+      if(email)profile.email=email;
+      if(phone)profile.phone=phone;
+      save();
+    }
+    demoSession=false;session=profile;page='dashboard';render();
+    notify('Acceso verificado. Bienvenido a EduPe.');
+  };
+
+  function openDemoAccess(){
+    const profiles=db.users.filter(x=>x.active);
+    showModal(`<h2>Explorar EduPe</h2><p class="sub">Selecciona un perfil para conocer las funciones disponibles en la plataforma.</p><div style="display:grid;gap:8px;margin-top:16px">${profiles.map(p=>`<button type="button" class="btn ghost" style="justify-content:space-between;text-align:left" onclick="EduPeAssistant.enterDemo(${p.id})"><span><b>${esc(p.name)}</b><br><small>${esc(p.role)}</small></span><span>→</span></button>`).join('')}</div>`);
+  }
+  function enterDemo(id){
+    const profile=u(Number(id));if(!profile||!profile.active)return notify('El perfil de demostración no está disponible.');
+    if(firebaseAuth?.currentUser)firebaseAuth.signOut().catch(err=>console.warn('Firebase sign out:',err));
+    demoSession=true;session=profile;page='dashboard';closeModal();render();notify('Vista de '+profile.role+' abierta.');
+  }
+  function showVerificationRequired(){
+    const email=firebaseAuth?.currentUser?.email||'';
+    showModal(`<h2>Verifica tu correo</h2><p>La dirección <b>${esc(email)}</b> todavía no está verificada. Revisa tu bandeja de entrada y confirma tu cuenta antes de ingresar.</p><div class="notice">Si no encuentras el mensaje, revisa correo no deseado. También puedes solicitar un nuevo enlace.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" onclick="EduPeAssistant.resendVerification()">Reenviar verificación</button><button class="btn alt" onclick="EduPeAssistant.cancelUnverified()">Volver</button></div>`);
+  }
+  async function resendVerification(){
+    const user=firebaseAuth?.currentUser;if(!user)return notify('Vuelve a iniciar sesión para solicitar la verificación.');
+    try{await user.sendEmailVerification();await firebaseAuth.signOut();closeModal();notify('Enlace de verificación enviado. Revisa tu correo.');}
+    catch(err){console.error('EduPe email verification',err);notify(authErrorMessage(err,'No se pudo enviar el enlace de verificación.'));}
+  }
+  async function cancelUnverified(){try{if(firebaseAuth?.currentUser)await firebaseAuth.signOut()}catch(_){}closeModal();}
+
+  function appendLoginMethods(){
+    const box = document.querySelector('.loginbox');
+    if (!box || !document.getElementById('loginEmail') || document.getElementById('edupe-auth-methods')) return;
+    const methods = document.createElement('div');
+    methods.id = 'edupe-auth-methods';
+    methods.className = 'edupe-auth-methods';
+    methods.innerHTML = `
+      <div class="edupe-or"><span></span> O utiliza otro método de acceso <span></span></div>
+      <div class="edupe-auth-grid">
+        <button type="button" class="edupe-auth-btn" onclick="EduPeAssistant.googleLogin()"><span class="edupe-provider google">G</span> Google</button>
+        <button type="button" class="edupe-auth-btn" onclick="EduPeAssistant.microsoftLogin()"><span class="edupe-provider microsoft">▦</span> Microsoft</button>
+        <button type="button" class="edupe-auth-btn" onclick="EduPeAssistant.phoneLogin()"><span class="edupe-provider phone">⌕</span> Teléfono / SMS</button>
+        <button type="button" class="edupe-auth-btn" onclick="EduPeAssistant.emailLink()"><span class="edupe-provider email">✉</span> Enlace al correo</button>
+      </div>
+      <button type="button" class="edupe-register-link" onclick="EduPeAssistant.openRegister()">¿Primera vez en EduPe? <b>Crear cuenta docente</b></button>
+      <button type="button" class="edupe-register-link" onclick="EduPeAssistant.openDemoAccess()">Explorar la plataforma</button>
+      `;
+    const recoveryLink = box.querySelector('a[onclick*="recoverPass"]');
+    if (recoveryLink && recoveryLink.parentElement) recoveryLink.parentElement.insertAdjacentElement('afterend', methods);
+    else box.appendChild(methods);
+  }
+
+  function mountAssistant(){
+    appendLoginMethods();
+    if (document.getElementById('edupe-assistant')) return;
+    const wrapper = document.createElement('div');
+    wrapper.id = 'edupe-assistant';
+    wrapper.innerHTML = `
+      <section class="edupe-chat-panel" id="edupe-chat-panel" aria-label="Asistente virtual EduPe" hidden>
+        <header class="edupe-chat-head">
+          <div class="edupe-chat-avatar">✦</div>
+          <div class="edupe-chat-title"><b>Asistente EduPe</b><small><i></i> Ayuda sobre EduPe</small></div>
+          <button type="button" class="edupe-chat-close" aria-label="Cerrar chat" onclick="EduPeAssistant.toggle(false)">×</button>
+        </header>
+        <div class="edupe-chat-context">Puedo orientarte sobre el acceso, las capacitaciones y los trámites de EduPe. No compartas contraseñas ni códigos privados.</div>
+        <div class="edupe-chat-messages" id="edupe-chat-messages" aria-live="polite">
+          <div class="edupe-msg assistant"><span class="edupe-msg-name">${assistantName}</span><div>¡Hola! 👋 Soy el asistente de EduPe. Puedo ayudarte a encontrar una función, entender un proceso o resolver un problema. ¿Qué necesitas?</div></div>
+          <div class="edupe-quick-title">Temas de ayuda</div>
+          <div class="edupe-quick" id="edupe-quick">
+            <button data-help-action="courses">Capacitaciones disponibles</button>
+            <button data-help-action="enroll">Cómo inscribirme</button>
+            <button data-help-action="progress">Mi progreso y resultados</button>
+            <button data-help-action="certificates">Constancias</button>
+            <button data-help-action="schedule">Horarios y sesiones</button>
+            <button data-help-action="recover">Acceso y registro</button>
+            <button data-help-action="support">Reportar un problema</button>
+          </div>
+        </div>
+        <form class="edupe-chat-compose" onsubmit="EduPeAssistant.send(event)">
+          <input id="edupe-chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Escribe tu consulta…" aria-label="Escribe tu consulta">
+          <button type="submit" aria-label="Enviar mensaje">➤</button>
+        </form>
+        <div class="edupe-chat-foot">¿Necesitas atención? Visita el Centro de ayuda.</div>
+      </section>
+      <button type="button" class="edupe-chat-fab" id="edupe-chat-fab" onclick="EduPeAssistant.toggle()" aria-label="Abrir asistente virtual">
+        <span class="edupe-fab-icon">✦</span><span class="edupe-fab-copy"><b>¿Necesitas ayuda?</b><small>Asistente EduPe</small></span><span class="edupe-fab-dot"></span>
+      </button>`;
+    document.body.appendChild(wrapper);
+    wrapper.addEventListener('click', ev => {
+      const action = ev.target.closest('[data-help-action]');
+      if (action) runAction(action.dataset.helpAction);
+    });
+  }
+
+  function toggle(force){
+    const panel = document.getElementById('edupe-chat-panel');
+    if (!panel) return;
+    chatOpen = typeof force === 'boolean' ? force : !chatOpen;
+    panel.hidden = !chatOpen;
+    const fab = document.getElementById('edupe-chat-fab');
+    if (fab) fab.setAttribute('aria-expanded', String(chatOpen));
+    if (chatOpen) setTimeout(() => document.getElementById('edupe-chat-input')?.focus(), 80);
+  }
+
+  function pushMessage(text, who='assistant', actions=[]){
+    const box = document.getElementById('edupe-chat-messages');
+    if (!box) return;
+    const msg = document.createElement('div');
+    msg.className = `edupe-msg ${who}`;
+    if (who === 'assistant') {
+      const label = document.createElement('span'); label.className='edupe-msg-name'; label.textContent=assistantName;
+      msg.appendChild(label);
+    }
+    const body = document.createElement('div'); body.textContent = text; msg.appendChild(body);
+    if (actions.length) {
+      const row=document.createElement('div'); row.className='edupe-chat-actions';
+      actions.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label;b.dataset.helpAction=a.action;row.appendChild(b)});
+      msg.appendChild(row);
+    }
+    box.appendChild(msg); box.scrollTop=box.scrollHeight;
+  }
+
+  function send(ev){
+    ev.preventDefault();
+    const input=document.getElementById('edupe-chat-input');
+    const text=String(input?.value||'').trim();
+    if(!text)return;
+    pushMessage(text,'user');input.value='';
+    const q=text.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(/crear cuenta|registrarme|registrarse|registro de cuenta|registro de usuario|primera vez|dni para registrarme|documento de identidad para crear cuenta/.test(q))runAction('register');
+    else if(/inscrib|matricul|apuntarme|unirme a un curso/.test(q))runAction('enroll');
+    else if(/constancia|certificado|diploma/.test(q))runAction('certificates');
+    else if(/progreso|avance|nota|calificacion|resultado|mi curso/.test(q))runAction('progress');
+    else if(/asistencia|faltas|presente|sesion|clase/.test(q))runAction('attendance');
+    else if(/horario|calendario|fecha|programacion|cuando es/.test(q))runAction('schedule');
+    else if(/capacitacion|curso|catalogo|oferta formativa|taller/.test(q))runAction('courses');
+    else if(/plan de formacion|presupuesto|necesidades|diagnostico/.test(q))runAction('planning');
+    else if(/reporte|analitica|estadistica|indicador/.test(q))runAction('reports');
+    else if(/rol|permisos|administrador|capacitador|coordinador/.test(q))runAction('roles');
+    else if(/cambiar contrasena|nueva contrasena|modificar clave/.test(q))runAction('change');
+    else if(/actualizar|modificar mis datos|cambiar mi correo|cambiar mi nombre|telefono|celular|perfil/.test(q))runAction('profile');
+    else if(/no puedo entrar|no puedo iniciar|iniciar sesion|cuenta bloqueada|recuperar cuenta|olvide|contrasena olvidada|perdi acceso/.test(q))runAction('recover');
+    else if(/sms|mensaje|codigo|token|no llega|no recibo/.test(q))runAction('codes');
+    else if(/microsoft|outlook|hotmail/.test(q))runAction('microsoftHelp');
+    else if(/problema|error|no funciona|falla|incidencia|soporte|ticket|asesor/.test(q))runAction('support');
+    else if(/metodos|formas de acceso|como ingreso/.test(q))runAction('methods');
+    else if(/hola|buenos dias|buenas tardes|buenas noches/.test(q))pushMessage(`¡Hola! Soy ${assistantName}. Puedo orientarte sobre cursos, inscripciones, progreso, constancias, horarios, acceso y soporte.`, 'assistant', [{label:'Ver capacitaciones',action:'courses'},{label:'Consultar mi progreso',action:'progress'},{label:'Necesito soporte',action:'support'}]);
+    else pushMessage('Puedo ayudarte con las capacitaciones, inscripciones, progreso, asistencia, constancias, horarios, registro, acceso y soporte. Cuéntame qué estabas intentando hacer y qué ocurrió. También puedes elegir uno de estos temas.', 'assistant', [{label:'Capacitaciones',action:'courses'},{label:'Inscripciones',action:'enroll'},{label:'Progreso y constancias',action:'progress'},{label:'Acceso y registro',action:'recover'},{label:'Soporte',action:'support'}]);
+  }
+
+  function runAction(action){
+    const responses={
+      recover:['Para recuperar tu acceso, utiliza el mismo método con el que registraste tu cuenta. Si usas correo y contraseña, puedes restablecerla por correo. Para entrar por SMS, el número debe estar previamente vinculado a tu cuenta.',[{label:'Restablecer contraseña',action:'resetEmail'},{label:'Entrar con SMS',action:'phone'},{label:'Ver otros métodos',action:'methods'},{label:'Contactar soporte',action:'support'}]],
+      methods:['Puedes ingresar con tu correo y contraseña o utilizar el número de celular que vinculaste previamente a tu cuenta. También puedes elegir otro método disponible en la pantalla de acceso.',[{label:'Correo y contraseña',action:'focusLogin'},{label:'Teléfono / SMS',action:'phone'}]],
+      codes:['Si esperas un SMS, comprueba que el teléfono esté escrito con el prefijo del país, que tenga señal y que no hayas solicitado demasiados códigos. El número debe estar vinculado a tu cuenta. Para los enlaces de correo, revisa también spam y correo no deseado. Nunca compartas códigos.',[{label:'Reintentar por SMS',action:'phone'},{label:'Recuperar por correo',action:'resetEmail'},{label:'Contactar soporte',action:'support'}]],
+      microsoftHelp:['Para usar una cuenta Microsoft, selecciona ese método y completa el proceso de acceso. Si la ventana no se abre, permite las ventanas emergentes e inténtalo nuevamente.',[{label:'Continuar con Microsoft',action:'microsoft'},{label:'Recuperar por correo',action:'resetEmail'}]]
+    };
+    if(responses[action]){const [message,options]=responses[action];pushMessage(message,'assistant',options);return}
+    if(action==='register'){pushMessage('El registro docente solicita DNI, nombre, teléfono, correo y una contraseña. La dirección de correo debe verificarse antes de entrar. El teléfono puede vincularse después para habilitar el acceso por SMS.', 'assistant',[{label:'Abrir registro',action:'openRegister'}]);return}
+    if(action==='courses'){
+      const active=(typeof db!=='undefined'?db.courses:[]).filter(x=>x.state==='Activa');
+      const names=active.slice(0,4).map(x=>x.title).join('; ');
+      const msg=active.length?`Hay ${active.length} capacitaciones activas en el catálogo${names?': '+names:''}. Desde el catálogo puedes revisar el área, sede, periodo, duración y cupos.`:'En este momento no hay capacitaciones activas en el catálogo.';
+      const target=session?(allowed[session.role]?.includes('catalog')?'catalog':allowed[session.role]?.includes('courses')?'courses':null):null;
+      pushMessage(msg,'assistant',target?[{label:'Abrir capacitaciones',action:'goto:'+target}]:[{label:'Iniciar sesión',action:'methods'}]);return;
+    }
+    if(action==='enroll'){
+      let msg='Para inscribirte, ingresa con tu perfil Docente, abre “Explorar e inscribirse”, elige una capacitación activa y pulsa “Inscribirme”. El sistema registra la inscripción y actualiza los cupos.';
+      if(session?.role==='Docente')pushMessage(msg,'assistant',[{label:'Abrir catálogo',action:'goto:catalog'}]);
+      else pushMessage(msg+' La inscripción está disponible para el perfil Docente.', 'assistant',[{label:'Ver perfiles',action:'openDemoAccess'}]);return;
+    }
+    if(action==='progress'){
+      if(session?.role==='Docente'){
+        const list=typeof myEnroll==='function'?myEnroll():[];
+        const summary=list.length?list.map(e=>`${c(e.courseId)?.title||'Capacitación'}: ${e.progress}% de avance, ${e.attendance}% de asistencia${e.score==null?'':`, nota ${e.score}/20`}`).join('. '):'Aún no tienes inscripciones registradas.';
+        pushMessage(summary+' Puedes consultar el detalle de cada capacitación en “Mi progreso”.','assistant',[{label:'Abrir mi progreso',action:'goto:learning'}]);
+      }else if(session&&allowed[session.role]?.includes('attendance'))pushMessage('Desde “Asistencia y notas” puedes revisar el avance, la asistencia y las calificaciones de los participantes de las capacitaciones que tienes asignadas.','assistant',[{label:'Abrir asistencia y notas',action:'goto:attendance'}]);
+      else pushMessage('El progreso personal se consulta desde el perfil Docente. Inicia sesión o prueba el perfil Docente para revisar el recorrido.','assistant',[{label:'Probar perfil Docente',action:'openDemoAccess'}]);return;
+    }
+    if(action==='certificates'){
+      if(session?.role==='Docente'){
+        const ready=myEnroll().filter(e=>{const course=c(e.courseId);return course&&e.progress>=100&&e.score>=course.minScore&&e.attendance>=course.minAttend;}).length;
+        pushMessage(`Para obtener una constancia, debes completar el 100% de la capacitación, alcanzar la nota mínima del curso y cumplir la asistencia mínima. En tu perfil hay ${ready} constancia(s) disponible(s).`, 'assistant',[{label:'Ver mis constancias',action:'goto:certs'}]);
+      }else if(session&&allowed[session.role]?.includes('certs'))pushMessage('Puedes revisar el estado de las constancias desde el módulo correspondiente. La emisión depende del cumplimiento de los criterios académicos del curso.','assistant',[{label:'Abrir constancias',action:'goto:certs'}]);
+      else pushMessage('Las constancias se habilitan cuando el docente completa la capacitación, cumple la nota mínima y alcanza la asistencia mínima.','assistant',[{label:'Probar perfil Docente',action:'openDemoAccess'}]);return;
+    }
+    if(action==='attendance'){
+      const msg='La asistencia se registra por capacitación y participante. El capacitador o el administrador puede actualizar la asistencia y las notas; el docente consulta sus resultados desde Mi progreso.';
+      if(session&&allowed[session.role]?.includes('attendance'))pushMessage(msg,'assistant',[{label:'Abrir asistencia y notas',action:'goto:attendance'}]);
+      else pushMessage(msg,'assistant',[{label:'Consultar mi progreso',action:'progress'},{label:'Probar perfil Capacitador',action:'openDemoAccess'}]);return;
+    }
+    if(action==='schedule'){
+      const msg='En Programación puedes consultar las fechas, horas, modalidad y espacio asignado a cada capacitación. La sección de sesiones permite registrar la ejecución de las actividades.';
+      if(session&&allowed[session.role]?.includes('schedule'))pushMessage(msg,'assistant',[{label:'Abrir programación',action:'goto:schedule'}]);
+      else pushMessage(msg+' Inicia sesión para consultar el calendario disponible para tu perfil.', 'assistant',[{label:'Ver métodos de acceso',action:'methods'}]);return;
+    }
+    if(action==='planning'){
+      const msg='El proceso de planificación parte del diagnóstico de necesidades de formación, continúa con la elaboración y aprobación de planes, y después permite programar las capacitaciones.';
+      if(session&&allowed[session.role]?.includes('needs'))pushMessage(msg,'assistant',[{label:'Abrir diagnóstico',action:'goto:needs'},{label:'Ver planes',action:'goto:plans'}]);
+      else pushMessage(msg+' La gestión de diagnóstico y planes está disponible para coordinación académica y administración.');return;
+    }
+    if(action==='reports'){
+      const msg='La analítica resume docentes registrados, capacitaciones, inscripciones, avances y constancias habilitadas. Los indicadores resumen la información registrada en la plataforma.';
+      if(session&&allowed[session.role]?.includes('reports'))pushMessage(msg,'assistant',[{label:'Abrir analítica',action:'goto:reports'}]);
+      else pushMessage(msg+' El módulo está disponible para administración y coordinación académica.');return;
+    }
+    if(action==='roles'){
+      pushMessage('EduPe contempla cinco perfiles: Administrador (gestión general), Docente (consulta e inscripción y seguimiento), Capacitador (capacitaciones y asistencia), Coordinador académico (planificación y supervisión) y Soporte técnico (incidencias y mantenimiento). Cada perfil tiene permisos y funciones de acuerdo con sus responsabilidades.', 'assistant',[{label:'Explorar perfiles',action:'openDemoAccess'}]);return;
+    }
+    if(action==='change'){
+      if(!session){pushMessage('Para cambiar la contraseña, primero inicia sesión. Si no puedes entrar, utiliza la recuperación por correo.', 'assistant',[{label:'Recuperar acceso',action:'recover'},{label:'Restablecer contraseña',action:'resetEmail'}]);return}
+      pushMessage('Para cambiar la contraseña de una cuenta de correo, confirma tu identidad y define una nueva. Las contraseñas de Google o Microsoft se gestionan con su proveedor.', 'assistant',[{label:'Cambiar contraseña',action:'openChange'}]);return;
+    }
+    if(action==='profile'){
+      if(!session){pushMessage('Inicia sesión para consultar o actualizar los datos de tu perfil.', 'assistant',[{label:'Ver métodos de acceso',action:'methods'},{label:'Recuperar cuenta',action:'recover'}]);return}
+      pushMessage('Puedes revisar tu nombre, DNI y datos de contacto. Si el teléfono todavía no está verificado, podrás vincularlo para usar el acceso por SMS.', 'assistant',[{label:'Actualizar mis datos',action:'openProfile'}]);return;
+    }
+    if(action==='support'){
+      if(session&&typeof nav==='function'&&allowed[session.role]?.includes('tickets')){pushMessage('Abriré el Centro de ayuda para registrar una incidencia y darle seguimiento.','assistant');nav('tickets')}
+      else pushMessage('Cuéntame qué módulo presenta el problema. Si necesitas seguimiento, inicia sesión y registra una incidencia desde el Centro de ayuda. No compartas contraseñas ni códigos.', 'assistant',[{label:'Recuperar acceso',action:'recover'}]);return;
+    }
+    if(action.startsWith('goto:')){
+      const target=action.slice(5);
+      if(session&&allowed[session.role]?.includes(target)){nav(target)}else pushMessage('Ese módulo no está disponible para el perfil actual. Comprueba tu rol o consulta con coordinación.', 'assistant');return;
+    }
+    if(action==='focusLogin'){const loginField=document.getElementById('loginEmail');if(loginField){toggle(false);loginField.focus()}else pushMessage('Para ingresar utiliza el correo y la contraseña de tu cuenta. Si olvidaste la contraseña, solicita un enlace de recuperación.', 'assistant',[{label:'Recuperar contraseña',action:'resetEmail'}]);return}
+    if(action==='resetEmail'){openResetEmail();return}
+    if(action==='openRegister'){openRegister();return}
+    if(action==='openChange'){openChangePassword();return}
+    if(action==='openProfile'){openProfile();return}
+    if(action==='openDemoAccess'){openDemoAccess();return}
+    if(action==='google'){googleLogin();return}
+    if(action==='microsoft'){microsoftLogin();return}
+    if(action==='phone'){phoneLogin();return}
+    if(action==='emailLink'){emailLink();return}
+  }
+
+  function openResetEmail(){
+    showModal(`<h2>Recuperar contraseña</h2><p class="sub">Te enviaremos un enlace seguro al correo registrado. Abre el mensaje y sigue las instrucciones para recuperar tu acceso.</p><form onsubmit="EduPeAssistant.sendReset(event)"><div class="formgrid"><label class="field span2">Correo electrónico de la cuenta<input name="email" type="email" required autocomplete="email" placeholder="nombre@correo.com"></label></div><button class="btn" type="submit">Enviar enlace de recuperación →</button></form><p class="sub" style="margin-top:12px">Revisa también spam y correo no deseado. El enlace puede caducar; si ocurre, solicita uno nuevo.</p>`);
+  }
+  async function sendReset(ev){
+    ev.preventDefault(); const email=String(new FormData(ev.target).get('email')||'').trim();
+    if(!email) return notify('Escribe el correo de tu cuenta.');
+    try {
+      await firebaseAuth.sendPasswordResetEmail(email);
+      closeModal(); showModal(`<h2>Solicitud enviada</h2><p>Si el correo está registrado, recibirás un enlace seguro para restablecer la contraseña.</p><div class="notice">El enlace contiene un token temporal. No lo reenvíes ni lo compartas. Si caduca, vuelve a solicitarlo.</div><div style="margin-top:16px">${btn('Entendido','closeModal()','alt')}</div>`);
+    } catch(err){ console.error('EduPe reset email',err); notify(authErrorMessage(err,'No se pudo enviar el enlace. Comprueba tu conexión e inténtalo nuevamente.')); }
+  }
+
+  function openRegister(){
+    showModal(`<h2>Crear cuenta docente</h2><p class="sub">Completa tus datos para crear una cuenta de acceso a EduPe.</p><form onsubmit="EduPeAssistant.register(event)"><div class="formgrid"><label class="field span2">Nombre completo<input name="name" required maxlength="90" autocomplete="name" placeholder="Tu nombre y apellidos"></label><label class="field">DNI<input name="dni" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" minlength="8" required placeholder="8 dígitos"></label><label class="field">Teléfono celular<input name="phone" type="tel" inputmode="tel" pattern="\+[0-9]{8,15}" required autocomplete="tel" placeholder="+51987654321"></label><label class="field span2">Correo electrónico<input name="email" type="email" required autocomplete="email" placeholder="tu correo"></label><label class="field">Contraseña<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label class="field">Confirmar contraseña<input name="confirm" type="password" minlength="8" required autocomplete="new-password"></label></div><div class="notice">Confirma tu correo desde el enlace que recibirás. Después podrás vincular tu celular para ingresar mediante SMS. Para las pruebas, utiliza datos ficticios.</div><button class="btn" type="submit" style="margin-top:16px">Crear cuenta →</button></form>`);
+  }
+  async function register(ev){
+    ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+    const dni=String(d.dni||'').trim(),phone=String(d.phone||'').trim(),email=String(d.email||'').trim().toLowerCase();
+    if(!/^\d{8}$/.test(dni))return notify('El DNI debe tener 8 dígitos.');
+    if(!/^\+[1-9]\d{7,14}$/.test(phone))return notify('Ingresa el celular con código de país, por ejemplo +51987654321.');
+    if(String(d.password).length<8||d.password!==d.confirm)return notify('Verifica que las contraseñas coincidan y tengan al menos 8 caracteres.');
+    if(db.users.some(x=>String(x.email||'').toLowerCase()===email))return notify('Ese correo ya figura en el directorio. Inicia sesión o utiliza otro correo.');
+    if(db.users.some(x=>String(x.dni||'')===dni))return notify('Ese DNI ya está registrado.');
+    if(db.users.some(x=>String(x.phone||'')===phone))return notify('Ese número de celular ya está registrado.');
+    try{
+      const cred=await firebaseAuth.createUserWithEmailAndPassword(email,d.password);
+      await cred.user.updateProfile({displayName:String(d.name).trim()});
+      const profile={id:idFor(db.users),firebaseUid:cred.user.uid,name:String(d.name).trim(),dni,email,phone,role:'Docente',site:'Por asignar',type:'Nuevo',active:true};
+      db.users.push(profile);save();
+      let verificationSent=true;
+      try{await cred.user.sendEmailVerification()}catch(mailError){verificationSent=false;console.warn('No se pudo enviar el correo de verificación',mailError)}
+      await firebaseAuth.signOut();
+      closeModal();
+      showModal(`<h2>${verificationSent?'Verifica tu correo':'Cuenta creada'}</h2><p>${verificationSent?'Enviamos un enlace de verificación a':'La cuenta se creó, pero no pudimos enviar el enlace a'} <b>${esc(email)}</b>.</p><div class="notice">${verificationSent?'Abre el mensaje y confirma tu dirección. Después podrás iniciar sesión en EduPe y vincular tu celular para utilizar el acceso por SMS.':'Vuelve al acceso e inicia sesión con tu correo y contraseña. EduPe te permitirá solicitar nuevamente el enlace de verificación.'}</div><button class="btn" style="margin-top:14px" onclick="closeModal()">Volver al acceso</button>`);
+    }catch(err){
+      console.error('EduPe registration',err);
+      if(firebaseAuth?.currentUser)firebaseAuth.signOut().catch(()=>{});
+      notify(authErrorMessage(err,'No se pudo completar el registro. Revisa tu conexión e inténtalo nuevamente.'));
+    }
+  }
+
+  function providerLogin(providerName){
+    if(location.protocol==='file:'){notify('Este método estará disponible al ingresar desde la página web de EduPe.');return}
+    if(!window.firebase || !firebaseAuth) return notify('El servicio de autenticación no está disponible.');
+    let provider;
+    if(providerName==='google') provider=new firebase.auth.GoogleAuthProvider();
+    else provider=new firebase.auth.OAuthProvider('microsoft.com');
+    provider.setCustomParameters({prompt:'select_account'});
+    firebaseAuth.signInWithPopup(provider).then(result=>addUserProfile(result.user)).catch(err=>{console.error('EduPe OAuth',err);notify(authErrorMessage(err,'No se pudo completar el acceso con '+(providerName==='google'?'Google':'Microsoft')+'.'));});
+  }
+  function googleLogin(){providerLogin('google')}
+  function microsoftLogin(){providerLogin('microsoft')}
+
+  function phoneLogin(){
+    if(location.protocol==='file:'){notify('El acceso por SMS estará disponible al ingresar desde la página web de EduPe.');return}
+    showModal(`<h2>Acceso con teléfono</h2><p class="sub">Escribe el número que ya está vinculado a tu cuenta, incluyendo el prefijo del país.</p><form onsubmit="EduPeAssistant.sendPhoneCode(event)"><div class="formgrid"><label class="field span2">Número de teléfono<input name="phone" type="tel" inputmode="tel" required pattern="\\+[0-9]{8,15}" placeholder="+51987654321"></label></div><div id="edupe-phone-recaptcha" class="edupe-recaptcha"></div><button class="btn" type="submit">Enviar código SMS →</button></form><p class="sub" style="margin-top:12px">Utiliza el número de celular que vinculaste previamente a tu cuenta de EduPe.</p>`);
+  }
+  async function sendPhoneCode(ev){
+    ev.preventDefault();const phone=String(new FormData(ev.target).get('phone')||'').trim();
+    if(!/^\+[1-9]\d{7,14}$/.test(phone))return notify('Usa el formato internacional, por ejemplo +51987654321.');
+    try{
+      if(phoneVerifier){try{phoneVerifier.clear()}catch(_){}phoneVerifier=null;}
+      phoneFlow='login';pendingPhone=phone;
+      phoneVerifier=new firebase.auth.RecaptchaVerifier('edupe-phone-recaptcha',{size:'normal'},firebase.app());
+      await phoneVerifier.render();
+      phoneConfirmation=await firebaseAuth.signInWithPhoneNumber(phone,phoneVerifier);
+      showModal(`<h2>Verifica tu teléfono</h2><p class="sub">Enviamos un código SMS a ${esc(phone)}. Ingresa el código recibido.</p><form onsubmit="EduPeAssistant.verifyPhoneCode(event)"><div class="formgrid"><label class="field span2">Código de verificación (6 dígitos)<input name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required placeholder="000000"></label></div><button class="btn" type="submit">Verificar y entrar →</button></form><button class="btn alt" style="margin-top:10px" onclick="EduPeAssistant.phoneLogin()">Usar otro número</button>`);
+    }catch(err){console.error('EduPe phone auth',err);try{phoneVerifier?.clear()}catch(_){}phoneVerifier=null;notify(authErrorMessage(err,'No se pudo enviar el SMS. Revisa el número e inténtalo nuevamente.'));}
+  }
+  async function verifyPhoneCode(ev){
+    ev.preventDefault();const code=String(new FormData(ev.target).get('code')||'').trim();
+    if(!phoneConfirmation)return notify('Solicita primero un código SMS.');
+    try{
+      const result=await phoneConfirmation.confirm(code);phoneConfirmation=null;
+      try{phoneVerifier?.clear()}catch(_){}phoneVerifier=null;
+      closeModal();
+      if(phoneFlow==='link'){
+        const profile=session;
+        if(!profile||demoSession){notify('La sesión de demostración no puede vincular un teléfono real.');return}
+        profile.phone=result.user.phoneNumber||pendingPhone;save();
+        notify('Teléfono verificado y vinculado a tu cuenta. Ya puedes usar el acceso por SMS.');
+        render();
+      }else{
+        const verifiedPhone=result.user.phoneNumber||pendingPhone;
+        const linkedProfile=db.users.find(x=>x.firebaseUid===result.user.uid&&x.phone===verifiedPhone);
+        if(result.additionalUserInfo?.isNewUser||!linkedProfile){
+          await firebaseAuth.signOut();
+          notify('Este número todavía no está vinculado a una cuenta EduPe. Primero ingresa con tu correo y verifica el teléfono desde tu perfil.');
+          return;
+        }
+        addUserProfile(result.user,{phone:verifiedPhone});
+      }
+      pendingPhone='';phoneFlow='login';
+    }catch(err){console.error('EduPe OTP verify',err);notify(authErrorMessage(err,'El código no es válido o ha caducado. Solicita uno nuevo.'));}
+  }
+  async function linkPhone(){
+    const user=firebaseAuth?.currentUser;
+    if(!session||demoSession||!user)return notify('Inicia sesión con tu cuenta institucional para vincular un teléfono.');
+    if(user.phoneNumber)return notify('Esta cuenta ya tiene un teléfono verificado vinculado.');
+    const phone=String(session.phone||'').trim();
+    if(!/^\+[1-9]\d{7,14}$/.test(phone))return notify('Primero registra un teléfono con código de país en tus datos de perfil.');
+    if(typeof user.linkWithPhoneNumber!=='function')return notify('No se pudo iniciar la verificación del teléfono. Inténtalo nuevamente.');
+    try{
+      showModal(`<h2>Verificar celular</h2><p class="sub">Vincularemos ${esc(phone)} a la misma cuenta que utilizas con tu correo. Así podrás entrar por SMS sin crear otra identidad.</p><div id="edupe-link-phone-recaptcha" class="edupe-recaptcha"></div><button class="btn" onclick="EduPeAssistant.sendPhoneLinkCode()">Enviar código SMS →</button>`);
+    }catch(err){notify(authErrorMessage(err,'No se pudo preparar la verificación del teléfono.'));}
+  }
+  async function sendPhoneLinkCode(){
+    const user=firebaseAuth?.currentUser,phone=String(session?.phone||'').trim();if(!user||!phone)return notify('No se encontró la cuenta o el número de teléfono.');
+    try{
+      if(phoneVerifier){try{phoneVerifier.clear()}catch(_){}phoneVerifier=null;}
+      phoneVerifier=new firebase.auth.RecaptchaVerifier('edupe-link-phone-recaptcha',{size:'normal'},firebase.app());
+      await phoneVerifier.render();phoneFlow='link';pendingPhone=phone;
+      phoneConfirmation=await user.linkWithPhoneNumber(phone,phoneVerifier);
+      showModal(`<h2>Introduce el código SMS</h2><p class="sub">Enviamos un código a ${esc(phone)}. Al confirmarlo, el teléfono quedará vinculado a esta misma cuenta.</p><form onsubmit="EduPeAssistant.verifyPhoneCode(event)"><div class="formgrid"><label class="field span2">Código de seis dígitos<input name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label></div><button class="btn" type="submit">Confirmar teléfono →</button></form>`);
+    }catch(err){console.error('EduPe phone linking',err);try{phoneVerifier?.clear()}catch(_){}phoneVerifier=null;phoneFlow='login';pendingPhone='';notify(authErrorMessage(err,'No se pudo enviar el SMS. Revisa el número e inténtalo nuevamente.'));}
+  }
+
+  function emailLink(){
+    const email=document.getElementById('loginEmail')?.value.trim()||'';
+    if(location.protocol==='file:'){
+      pushMessage('El acceso mediante enlace estará disponible al ingresar desde la página web de EduPe. Por ahora, utiliza tu correo y contraseña o el acceso por SMS.','assistant',[{label:'Google',action:'google'},{label:'Teléfono / SMS',action:'phone'},{label:'Recuperar contraseña',action:'resetEmail'}]);
+      return;
+    }
+    showModal(`<h2>Acceso mediante enlace</h2><p class="sub">Te enviaremos un enlace de acceso de un solo uso al correo indicado.</p><form onsubmit="EduPeAssistant.sendEmailLink(event)"><div class="formgrid"><label class="field span2">Correo electrónico<input name="email" type="email" value="${esc(email)}" required autocomplete="email"></label></div><button class="btn">Enviar enlace de acceso →</button></form>`);
+  }
+  async function sendEmailLink(ev){
+    ev.preventDefault(); const email=String(new FormData(ev.target).get('email')||'').trim();
+    try {
+      const settings={url:location.href.split('?')[0],handleCodeInApp:true};
+      await firebaseAuth.sendSignInLinkToEmail(email,settings);
+      sessionStorage.setItem('edupe_email_link_address',email);
+      closeModal(); showModal(`<h2>Revisa tu correo</h2><p>Enviamos un enlace de acceso de un solo uso a <b>${esc(email)}</b>.</p><div class="notice">Abre el enlace desde el mismo dispositivo y navegador donde solicitaste el acceso.</div><button class="btn" style="margin-top:14px" onclick="closeModal()">Entendido</button>`);
+    } catch(err){console.error('EduPe email link',err);notify(authErrorMessage(err,'No se pudo enviar el enlace. Comprueba tu conexión e inténtalo nuevamente.'));}
+  }
+  async function processEmailLink(){
+    try {
+      if(firebaseAuth.isSignInWithEmailLink(location.href)){
+        let email=sessionStorage.getItem('edupe_email_link_address')||'';
+        if(!email) email=prompt('Confirma tu correo para completar el acceso:')||'';
+        if(!email) return;
+        const result=await firebaseAuth.signInWithEmailLink(email,location.href);
+        sessionStorage.removeItem('edupe_email_link_address');
+        history.replaceState({},document.title,location.pathname);
+        addUserProfile(result.user);
+      }
+    } catch(err){console.error('EduPe email link completion',err);notify(authErrorMessage(err,'El enlace no es válido o ha caducado. Solicita uno nuevo.'));}
+  }
+
+  function openChangePassword(){
+    const user=firebaseAuth?.currentUser;
+    if(!session) return notify('Inicia sesión antes de cambiar tu contraseña.');
+    if(!user) {pushMessage('Para cambiar tu contraseña, inicia sesión con tu cuenta institucional. También puedes solicitar un enlace de recuperación.','assistant',[{label:'Restablecer por correo',action:'resetEmail'}]);return;}
+    const hasPassword=(user.providerData||[]).some(p=>p.providerId==='password');
+    if(!hasPassword){showModal(`<h2>Contraseña administrada por tu proveedor</h2><p>Tu cuenta utiliza ${esc((user.providerData||[]).map(p=>p.providerId).join(', ')||'un proveedor externo')} para iniciar sesión. Cambia la contraseña desde la configuración de ese proveedor. EduPe no puede modificar la contraseña de Google o Microsoft.</p><button class="btn" onclick="closeModal()">Entendido</button>`);return;}
+    showModal(`<h2>Cambiar contraseña</h2><p class="sub">Por seguridad, confirma tu contraseña actual y define una nueva.</p><form onsubmit="EduPeAssistant.changePassword(event)"><div class="formgrid"><label class="field span2">Contraseña actual<input type="password" name="current" autocomplete="current-password" required></label><label class="field">Nueva contraseña<input type="password" name="next" minlength="8" autocomplete="new-password" required></label><label class="field">Confirmar contraseña<input type="password" name="confirm" minlength="8" autocomplete="new-password" required></label></div><button class="btn">Actualizar contraseña →</button></form>`);
+  }
+  async function changePassword(ev){
+    ev.preventDefault(); const d=Object.fromEntries(new FormData(ev.target));
+    if(d.next!==d.confirm || d.next.length<8) return notify('Las nuevas contraseñas deben coincidir y tener al menos 8 caracteres.');
+    const user=firebaseAuth.currentUser;
+    try {
+      const credential=firebase.auth.EmailAuthProvider.credential(user.email,d.current);
+      await user.reauthenticateWithCredential(credential);
+      await user.updatePassword(d.next);
+      closeModal(); notify('Contraseña actualizada correctamente.');
+    } catch(err){console.error('EduPe change password',err);notify(authErrorMessage(err,'No se pudo cambiar la contraseña. Confirma tu clave actual o vuelve a iniciar sesión.'));}
+  }
+
+  function openProfile(){
+    if(!session) return notify('Inicia sesión para actualizar tu perfil.');
+    const local=session;
+    const authUser=firebaseAuth?.currentUser;
+    const phoneLinked=!!authUser?.phoneNumber;
+    showModal(`<h2>Actualizar mis datos</h2><p class="sub">Revisa tus datos de contacto. Tu rol y permisos no se pueden cambiar desde este formulario.</p><form onsubmit="EduPeAssistant.saveProfile(event)"><div class="formgrid"><label class="field span2">Nombre visible<input name="name" required maxlength="90" value="${esc(local.name||'')}"></label><label class="field">DNI<input value="${esc(local.dni||'No registrado')}" disabled></label><label class="field">Correo de la cuenta<input value="${esc(local.email||'')||'No registrado'}" disabled></label><label class="field span2">Teléfono de contacto<input name="phone" type="tel" value="${esc(local.phone||'')}" placeholder="+51987654321" ${phoneLinked?'readonly':''}></label><label class="field span2">Correo alternativo<input name="altEmail" type="email" value="${esc(local.altEmail||'')}" placeholder="otro@correo.com"></label></div><div class="notice">${phoneLinked?'Tu teléfono ya está verificado y vinculado a esta cuenta.':'Para entrar por SMS, verifica y vincula el teléfono registrado. El número de contacto por sí solo no permite iniciar sesión.'}</div><button class="btn" style="margin-top:14px">Guardar cambios →</button>${authUser&&!demoSession&&!phoneLinked?'<button type="button" class="btn alt" style="margin:10px 0 0" onclick="EduPeAssistant.linkPhone()">Verificar teléfono para acceso SMS</button>':''}</form>`);
+  }
+  async function saveProfile(ev){
+    ev.preventDefault(); const d=Object.fromEntries(new FormData(ev.target));
+    const profile=session; const authUser=firebaseAuth?.currentUser;
+    try {
+      if(authUser && authUser.displayName!==d.name.trim()) await authUser.updateProfile({displayName:d.name.trim()});
+      profile.name=d.name.trim(); if(!authUser?.phoneNumber)profile.phone=String(d.phone||'').trim(); profile.altEmail=String(d.altEmail||'').trim();
+      save(); session=profile; closeModal(); render(); notify('Datos de perfil actualizados.');
+    } catch(err){console.error('EduPe profile update',err);notify(authErrorMessage(err,'No se pudieron actualizar los datos.'));}
+  }
+
+  function authErrorMessage(err,fallback){
+    const code=String(err?.code||'');
+    const map={
+      'auth/email-already-in-use':'Ese correo ya tiene una cuenta. Intenta iniciar sesión.',
+      'auth/invalid-email':'El formato del correo no es válido.',
+      'auth/weak-password':'La contraseña es demasiado débil. Usa al menos 8 caracteres.',
+      'auth/user-not-found':'No encontramos una cuenta con esos datos.',
+      'auth/wrong-password':'La contraseña no coincide. Puedes solicitar un enlace de recuperación.',
+      'auth/invalid-credential':'Los datos de acceso no son válidos. Revisa el correo y la contraseña.',
+      'auth/popup-blocked':'El navegador bloqueó la ventana. Permite las ventanas emergentes e inténtalo otra vez.',
+      'auth/popup-closed-by-user':'Se cerró la ventana de autenticación antes de completar el acceso.',
+      'auth/operation-not-allowed':'Este método de acceso no está disponible por el momento. Prueba con correo y contraseña.',
+      'auth/unauthorized-domain':'No es posible completar el acceso desde esta dirección. Inténtalo desde la página web de EduPe.',
+      'auth/invalid-phone-number':'El teléfono debe incluir el prefijo internacional, por ejemplo +51.',
+      'auth/too-many-requests':'Se hicieron demasiados intentos. Espera un momento antes de volver a intentarlo.',
+      'auth/code-expired':'El código venció. Solicita uno nuevo.',
+      'auth/invalid-verification-code':'El código ingresado no es correcto.',
+      'auth/operation-not-supported-in-this-environment':'Este método estará disponible desde la página web de EduPe.','auth/network-request-failed':'No se pudo conectar con el servicio. Revisa tu conexión a internet.','auth/cancelled-popup-request':'Se canceló la ventana anterior. Inténtalo de nuevo.','auth/requires-recent-login':'Por seguridad, cierra sesión y vuelve a ingresar antes de realizar este cambio.'
+    };
+    return map[code] || fallback || 'No se pudo completar la operación. Inténtalo nuevamente.';
+  }
+
+  window.EduPeAssistant={
+    name:assistantName,
+    toggle,
+    send,
+    runAction,
+    googleLogin,
+    microsoftLogin,
+    phoneLogin,
+    sendPhoneCode,
+    verifyPhoneCode,
+    emailLink,
+    sendEmailLink,
+    openRegister,
+    register,
+    sendReset,
+    openChangePassword,
+    changePassword,
+    openProfile,
+    saveProfile,
+    openDemoAccess,
+    enterDemo,
+    acceptAuthUser:addUserProfile,
+    showVerificationRequired,
+    resendVerification,
+    cancelUnverified,
+    linkPhone,
+    sendPhoneLinkCode,
+    authErrorMessage
+  };
+
+  // Extend the existing login/recovery screens without replacing their current logic.
+  const oldRenderLogin=window.renderLogin;
+  if(typeof oldRenderLogin==='function'){
+    window.renderLogin=function(){oldRenderLogin();appendLoginMethods();mountAssistant();};
+  }
+  const oldRender=window.render;
+  if(typeof oldRender==='function'){
+    window.render=function(){oldRender();appendLoginMethods();mountAssistant();};
+  }
+
+  // If the auth provider redirects back with an email-action token, complete the flow.
+  mountAssistant();
+  if(typeof render==='function' && !document.querySelector('.loginbox') && !document.querySelector('.app')) render();
+  processEmailLink();
+})();
+
+</script>
+</body><style>@media(max-width:760px){.mobilebar{max-height:112px;flex-wrap:wrap;overflow-y:auto}.mobilebar button{flex:0 0 auto}}</style><style>
+/* Accesibilidad y ajustes de interacción */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a6d76d;outline-offset:2px}
+@media(max-width:480px){.topbar{align-items:flex-start;flex-direction:column}.topbar .actions{width:100%;flex-wrap:wrap}.rolepicker{max-width:none;flex:1}.loginbox{padding:24px}.loginbox h1{font-size:27px}.modalback{padding:8px}.modal{padding:17px;border-radius:15px}.toolbar .search{max-width:none;width:100%}.hero{border-radius:17px}.heading{flex-direction:column;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style id="edupe-layout-final-adjustments">
+/* Acceso: centrado normal y desplazamiento vertical solo si el contenido no cabe. */
+.login{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  align-content:normal !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+  min-height:100dvh;
+  padding:20px 14px;
+  box-sizing:border-box;
+}
+.loginbox{flex:0 0 auto;margin:auto !important;}
+/* Asistente estable: sin desplazamientos al abrir el panel o pasar el cursor. */
+.edupe-chat-panel{animation:none !important;transform:none !important;}
+.edupe-chat-fab,.edupe-chat-fab:hover{transform:none !important;transition:box-shadow .16s ease !important;}
+@media(prefers-reduced-motion:reduce){.edupe-chat-fab{transition:none !important;}}
+</style>
+</html>
