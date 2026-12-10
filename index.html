@@ -226,7 +226,47 @@ navGroups.push(['Herramientas',['calendar','materials','satisfaction','plans']])
 function calendarView(){let a=(db.sessions||[]).map(x=>({date:x.date,title:x.topic,kind:'Sesión',detail:c(x.courseId)?.title||'Capacitación'})).concat(db.events.map(x=>x));a=a.filter(x=>x.date).sort((x,y)=>x.date.localeCompare(y.date));return section('Calendario académico','Consulta sesiones, fechas clave y actividades de formación.',['Administrador','Coordinador académico','Capacitador'].includes(session.role)?btn('+ Agregar evento',"featureModal('event')"):'')+`<div class="grid">${stat('▦','Eventos',a.length)}${stat('▤','Sesiones',a.filter(x=>x.kind==='Sesión').length)}${stat('✦','Eventos institucionales',db.events.length)}${stat('◷','Próximos 7 días',a.filter(x=>{let d=(new Date(x.date+'T00:00:00')-new Date())/86400000;return d>=0&&d<=7}).length)}</div><div class="card" style="margin-top:16px"><h3>Agenda cronológica</h3>${table(['Fecha','Actividad','Tipo','Detalle'],a.map(x=>[escapeHTML(x.date),escapeHTML(x.title||''),tag(x.kind||'Evento'),escapeHTML(x.detail||'')]))}</div>`}
 function materialsView(){let a=db.materials.filter(x=>['Administrador','Coordinador académico'].includes(session.role)||x.courseId==null||db.enroll.some(e=>e.courseId===x.courseId&&e.userId===session.id)||c(x.courseId)?.trainer===session.id);return section('Biblioteca de materiales','Recursos de apoyo asociados a las capacitaciones.',['Administrador','Capacitador','Coordinador académico'].includes(session.role)?btn('+ Publicar material',"featureModal('material')"):'')+`<div class="notice">Aquí se organizan los recursos asociados a cada capacitación. La publicación de archivos estará disponible en una próxima versión.</div><div class="card" style="margin-top:16px">${table(['Recurso','Capacitación','Tipo','Publicado por','Fecha','Descripción'],a.map(x=>[escapeHTML(x.title),escapeHTML(c(x.courseId)?.title||'General'),tag(x.type),escapeHTML(u(x.owner)?.name||'—'),escapeHTML(x.date),escapeHTML(x.description||'')]))}</div>`}
 function satisfactionView(){let admin=['Administrador','Coordinador académico'].includes(session.role),a=db.surveys.filter(x=>admin||x.userId===session.id);return section('Evaluación de satisfacción','Recoge opiniones para mejorar las próximas capacitaciones.',admin?'':btn('+ Evaluar capacitación',"featureModal('survey')"))+`<div class="grid">${stat('☆','Respuestas',db.surveys.length)}${stat('✦','Promedio general',db.surveys.length?(db.surveys.reduce((s,x)=>s+x.rating,0)/db.surveys.length).toFixed(1)+'/5':'—')}${stat('▤','Cursos evaluados',new Set(db.surveys.map(x=>x.courseId)).size)}${stat('◷','Mis respuestas',db.surveys.filter(x=>x.userId===session.id).length)}</div><div class="card" style="margin-top:16px"><h3>${admin?'Resultados de satisfacción':'Mis evaluaciones'}</h3>${table(['Docente','Capacitación','Puntuación','Comentario','Fecha'],a.map(x=>[escapeHTML(u(x.userId)?.name||''),escapeHTML(c(x.courseId)?.title||''),tag(x.rating+' / 5'),escapeHTML(x.comment||'—'),escapeHTML(x.date)]))}</div>`}
-function plansView(){let a=db.plans,can=['Administrador','Coordinador académico'].includes(session.role);return section('Planes y presupuestos','Formula, presenta y revisa propuestas de capacitación.',can?btn('+ Nuevo plan',"featureModal('plan')"):'')+`<div class="grid">${stat('◇','Planes',a.length)}${stat('◷','Pendientes',a.filter(x=>x.status==='Pendiente').length)}${stat('✓','Aprobados',a.filter(x=>x.status==='Aprobado').length)}${stat('＄','Presupuesto solicitado','S/ '+a.reduce((s,x)=>s+(+x.budget||0),0).toLocaleString('es-PE'))}</div><div class="card" style="margin-top:16px">${table(['Plan','Área','Presupuesto','Responsable','Estado','Acción'],a.map(x=>[escapeHTML(x.title),escapeHTML(x.area),'S/ '+Number(x.budget).toLocaleString('es-PE'),escapeHTML(u(x.owner)?.name||'—'),tag(x.status),can?btn('Revisar',`featureModal('reviewPlan',${x.id})`,'small alt'):'En seguimiento']))}</div>`}
+function parseBudgetAmount(value){
+  if(typeof value==='number')return Number.isFinite(value)&&value>=0?value:0;
+  if(value==null)return 0;
+  let raw=String(value).trim().replace(/[^0-9,.-]/g,'');
+  if(!raw||raw==='-')return 0;
+  const comma=raw.lastIndexOf(','),dot=raw.lastIndexOf('.');
+  if(comma>=0&&dot>=0){
+    raw=comma>dot?raw.replace(/\./g,'').replace(',','.'):raw.replace(/,/g,'');
+  }else if(comma>=0){
+    const parts=raw.split(',');
+    raw=parts.length===2&&parts[1].length>0&&parts[1].length<=2?raw.replace(',','.'):raw.replace(/,/g,'');
+  }else if(dot>=0){
+    const parts=raw.split('.');
+    if(parts.length===2&&parts[1].length===3)raw=raw.replace('.','');
+    else if(parts.length>2){const last=parts.pop();raw=parts.join('')+(last.length===3?last:'.'+last);}
+  }
+  const amount=Number(raw);
+  return Number.isFinite(amount)&&amount>=0?amount:0;
+}
+function formatBudgetAmount(value){return 'S/ '+parseBudgetAmount(value).toLocaleString('es-PE',{maximumFractionDigits:2});}
+function normalizePlanRecords(){
+  if(!Array.isArray(db.plans))db.plans=[];
+  let changed=false;
+  db.plans=db.plans.map(plan=>{
+    const next={...plan};
+    const amount=parseBudgetAmount(plan.budget);
+    if(plan.budget!==amount){next.budget=amount;changed=true;}
+    if(!next.area){
+      const related=String(plan.needs||'').split(',').map(v=>v.trim()).filter(Boolean)
+        .map(id=>db.needs?.find(n=>String(n.id)===id)?.area).filter(Boolean);
+      next.area=[...new Set(related)].join(' / ')||'—';changed=true;
+    }
+    if(/^pendiente\s+de\s+aprobaci[oó]n$/i.test(String(next.status||''))){next.status='Pendiente';changed=true;}
+    if(/^requiere\s+correcci[oó]n$/i.test(String(next.status||''))){next.status='Requiere ajustes';changed=true;}
+    if(next.owner==null)next.owner=null;
+    return next;
+  });
+  if(changed)save();
+}
+normalizePlanRecords();
+function plansView(){let a=db.plans,can=['Administrador','Coordinador académico'].includes(session.role);return section('Planes y presupuestos','Formula, presenta y revisa propuestas de capacitación.',can?btn('+ Nuevo plan',"featureModal('plan')"):'')+`<div class="grid">${stat('◇','Planes',a.length)}${stat('◷','Pendientes',a.filter(x=>x.status==='Pendiente').length)}${stat('✓','Aprobados',a.filter(x=>x.status==='Aprobado').length)}${stat('＄','Presupuesto solicitado',formatBudgetAmount(a.reduce((s,x)=>s+parseBudgetAmount(x.budget),0)))}</div><div class="card" style="margin-top:16px">${table(['Plan','Área','Presupuesto','Responsable','Estado','Acción'],a.map(x=>[escapeHTML(x.title),escapeHTML(x.area||'—'),formatBudgetAmount(x.budget),escapeHTML(u(x.owner)?.name||'—'),tag(x.status),can?btn('Revisar',`featureModal('reviewPlan',${x.id})`,'small alt'):'En seguimiento']))}</div>`}
 
 Object.assign(views,{calendar:calendarView,materials:materialsView,satisfaction:satisfactionView,plans:plansView});
 const supportBaseView=views.support;
